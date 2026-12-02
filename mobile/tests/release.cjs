@@ -56,7 +56,7 @@ async function answer(page, wantCorrect) {
     await page.goto(base);
     assert((await page.locator('h1').innerText()).includes('問題道場'));
     assert((await page.locator('#dailyProgress').innerText()).includes(`${bank.length}問`));
-    assert((await page.locator('#bankInfo').innerText()).includes(`独自演習${bank.length}問`));
+    assert((await page.locator('#bankInfo').innerText()).includes(`演習${bank.length}問`));
     assert((await page.locator('#dailyStartBtn').innerText()).includes('未着手から10問'));
     assert((await page.locator('#focusCounts').innerText()).includes(`未着手 ${bank.length}問`));
     const examDate = await page.evaluate(() => {

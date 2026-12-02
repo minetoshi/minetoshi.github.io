@@ -1,5 +1,13 @@
 # 検証記録（2026-12-03）
 
+## 2026-12-03 Release表示とサポート文言
+
+- サポートページから、廃止したWeb版履歴移行手順とWeb演習への戻りリンクを削除。プライバシーページもWeb演習への戻りリンクを削除し、Web版終了後も各ページを独立して読めるようにした。両URLはHTTPSでHTTP 200を確認。
+- 原稿の独立作成を断定できる証跡がないため、アプリ画面、説明文案、旧Web画面の検証用ビルドから「独自演習」の表示を外した。問題データと販売用件数は変更なし。2026-12-02の実機画像7枚は旧表示を含むため提出用には使わず、最終Release版で再撮影する。
+- Xcode 26.4、iPhone 17 Pro Simulator（iOS 26.4）でReleaseビルドの起動とホーム表示を確認。UIテストはReleaseの通常設定では`@testable import App`用のモジュールが生成されずビルド不可。テスト実行時のみ`ENABLE_TESTABILITY=YES`を指定したRelease設定でXCUITest 8件通過、失敗0。結果は `/tmp/dp700-release-sim-ui-testable-20261203.xcresult`。その後、通常のRelease設定で再ビルドして再インストールし、新しい「演習220問」表示を目視確認した。
+- 最新ソースから本番ID `com.minetoshi.dp700dojo` のRelease Archive `/tmp/dp700-production-release-20261203-final.xcarchive` を作成し、コード署名、Bundle ID、Web資産非同梱を確認。Apple Development証明書による署名であり、App Store配布用の署名済みIPAではない。Apple契約更新と配布用プロファイルが必要。
+- Web画面のiPhone幅回帰テスト、Web版589問構造検査、候補296問・販売用220問・除外76問の監査、原稿固定、重複検査、ネイティブ同梱・WebView非搭載検査は通過。旧iPhone版からの実機自動移行と、変更後の最終Release版の実機確認は未実施。現在のiPhoneは`devicectl`でunavailable。
+
 ## 2026-12-03 Web版移行導線の削除
 
 - Web版からアプリへの履歴引き継ぎは不要との指定に合わせ、設定画面の移行セクションとWeb版リンク、サポート文中の移行案内を削除。アプリのJSON保存・読み込み・復元と、旧iPhone版の端末内履歴コピーは維持した。
