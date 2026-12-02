@@ -1,4 +1,4 @@
-# App Store提出メモ（2026-11-26）
+# App Store提出メモ（2026-12-03）
 
 ## 商品と表示
 
@@ -19,7 +19,7 @@
 4. 回答後の緑・赤の正誤表示、解説、保存操作
 5. 最終スコアと分野別結果、間違い復習
 
-必要な寸法と端末区分をApp Store Connectで確認し、最終バイナリの実機または適切なiPhoneシミュレーターから作成する。旧Capacitor画面のスクリーンショットを提出素材に混ぜない。
+2026-12-02にiPhone 17実機（iOS 27.2.1、SwiftUI QAビルド）から7枚を [screenshots/iphone17-ios27-20261202](screenshots/iphone17-ios27-20261202) に作成した。1206×2622ピクセルはAppleの[Dynamic Island中画面の指定](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)に含まれる。提出時は最終Releaseビルドと表示内容が一致することを再確認する。旧Capacitor画面のスクリーンショットを提出素材に混ぜない。
 
 ## App Privacyの回答根拠
 
@@ -30,8 +30,8 @@
 - SwiftUI版に220問を収録。XcodeターゲットにCapacitor、WebView、HTML/JavaScript、Webアセットは含めない。無料Web版589問は現時点で公開を維持する。購入者向けの設計は [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md) を参照。
 - 候補296問をID別台帳化し、販売対象220問、除外76問。`C-SQL-09` はUNMASK構文の確証不足で保留。49件のケース問題と26件の設計問題は、設問Aと選択肢・正答が同一で有意な違いがなかったため除外。全IDと理由は [commercial-exclusions.json](commercial-exclusions.json) を参照。
 - 76件のLearn URLは2026-11-23にHTTP 200。これは意味的な正答検証ではない。個別公式解答確認は0件。販売者による原稿・コードの作成経緯と著作権の最終確認は未完了。
-- 296候補の全文をSHA-256で固定し、変更・未監査ID・欠落をCIで検出する。販売用220問と非商用由来293問の本文・選択肢・コード・解説を比較した重複検査では、全体・設問・コードの最大Dice係数0.8以上の組み合わせは0件。題材の重なりはあり、この検査は独立作成や権利許諾を証明しない。販売者の作成経緯確認は引き続き提出前の必須条件。
-- Xcode 26.4でシミュレーター向けDebugビルド、Swift単体テスト9件、XCUITest 4件が成功。Computer Useでネイティブのホーム、演習一覧、49テーマ一覧、未選択時の無効ボタン、回答後の正誤色と解説、次問への移動を確認。旧版のシミュレーターを複製し、履歴・試験日・バックアップの自動移行を確認。実機、署名済みArchive、TestFlightは未実施。
+- 296候補の全文をSHA-256で固定し、変更・未監査ID・欠落をCIで検出する。販売用220問と非商用由来293問の本文・選択肢・コード・解説を比較した重複検査では、全体・設問・コードの最大Dice係数0.8以上の組み合わせは0件。題材の重なりはあり、この検査は独立作成や権利許諾を証明しない。[作成経緯の再確認](audit/provenance-review-20261203.md)でも確証は得られず、販売者の確認は引き続き提出前の必須条件。
+- Xcode 26.4でシミュレーター向けDebugビルド、Swift単体9件、XCUITest 5件が成功。iPhone 17実機ではQA用の署名付きDebugビルド・インストール・起動、Swift単体9件、XCUITest 5件、通信遮断下の演習、履歴JSONのファイル保存・読み込み・復元、Microsoft LearnリンクからSafariを開く操作が成功し、実機画像7枚を取得した。Web版からの移行案内・リンクを削除した後も設定画面の履歴操作を再確認した。旧版のシミュレーターを複製し、履歴・試験日・バックアップの自動移行を確認。旧版自動移行の実機確認は未実施。本番IDのRelease Archiveは開発用証明書で署名できたが、App Store用IPAの書き出しはAppleの `PLA Update available` と配布用プロファイル未取得で停止。TestFlightは未実施。
 - 有料アプリ契約、税務・銀行、価格、署名の本人操作、審査への最終提出はApple Developerアカウント保有者が行う。
 
 ## Web版の扱い

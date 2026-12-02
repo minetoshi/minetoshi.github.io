@@ -28,7 +28,8 @@ struct Question: Decodable, Identifiable {
 
     var options: [String] { type == "order" ? orderItems ?? [] : choices ?? [] }
     var requiredSelection: Int { type == "multi" ? (selectCount ?? answers?.count ?? 1) : 1 }
-    var typeLabel: String { ["single": "単一選択", "multi": "複数選択", "case": "ケース", "code": "コード", "order": "並べ替え"][type] ?? type }
+    static func label(for type: String) -> String { ["single": "単一選択", "multi": "複数選択", "case": "ケース", "code": "コード", "order": "並べ替え"][type] ?? type }
+    var typeLabel: String { Self.label(for: type) }
 }
 
 struct ItemStat: Codable {
@@ -159,7 +160,7 @@ struct QuizSummary {
         migrationMarkerURL = support.appendingPathComponent("legacy-migration-disabled")
         if !FileManager.default.fileExists(atPath: historyURL.path) && !FileManager.default.fileExists(atPath: migrationMarkerURL.path) {
             switch LegacyHistoryImporter.copyIfPresent(to: historyURL, backup: backupURL) {
-            case .failed: notice = "旧版の履歴を自動で移せませんでした。旧版またはWeb版で保存したJSONを設定画面から読み込んでください。"
+            case .failed: notice = "旧iPhone版の履歴を自動で移せませんでした。旧版で保存したJSONがあれば設定画面から読み込んでください。"
             case .copied, .notFound: break
             }
         }

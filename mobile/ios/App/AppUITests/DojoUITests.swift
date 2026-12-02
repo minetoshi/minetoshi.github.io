@@ -1,6 +1,110 @@
 import XCTest
 
 final class DojoUITests: XCTestCase {
+    func testCaptureAppStoreScreenshots() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["今日"].waitForExistence(timeout: 10))
+        capture("01-home")
+
+        app.tabBars.buttons["演習"].tap()
+        capture("02-practice")
+        let codeMode = app.buttons["mode-code"]
+        for _ in 0..<6 where !codeMode.isHittable { app.swipeUp() }
+        XCTAssertTrue(codeMode.isHittable)
+        codeMode.tap()
+        XCTAssertTrue(app.staticTexts["コード"].waitForExistence(timeout: 5))
+        capture("03-code-question")
+        app.buttons["choice-0"].tap()
+        let answer = app.buttons["answerButton"]
+        for _ in 0..<5 where !answer.isHittable { app.swipeUp() }
+        answer.tap()
+        let feedback = app.descendants(matching: .any)["answerFeedback"]
+        XCTAssertTrue(feedback.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !feedback.isHittable { app.swipeUp() }
+        capture("04-answer-feedback")
+        app.swipeUp()
+        capture("04b-explanation")
+
+        app.buttons["終了"].tap()
+        app.buttons["演習を終了"].tap()
+        app.tabBars.buttons["進捗"].tap()
+        app.buttons["objectiveMapProgressLink"].tap()
+        XCTAssertTrue(app.buttons["objective-O04"].waitForExistence(timeout: 5))
+        capture("05-objective-map")
+        app.buttons["objective-O04"].tap()
+        for _ in 0..<2 {
+            let answers = app.staticTexts["O04-B"].exists
+                ? ["低頻度の開発・テストにはStarter Pool", "起動待ちを抑えたい常時運用にはCustom Pool"]
+                : ["Apache Airflow jobのDAG"]
+            for prefix in answers {
+                let choice = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", prefix)).firstMatch
+                for _ in 0..<5 where !choice.isHittable { app.swipeUp() }
+                XCTAssertTrue(choice.isHittable)
+                choice.tap()
+            }
+            let answer = app.buttons["answerButton"]
+            for _ in 0..<5 where !answer.isHittable { app.swipeUp() }
+            answer.tap()
+            let next = app.buttons["nextButton"]
+            for _ in 0..<8 where !next.isHittable { app.swipeUp() }
+            next.tap()
+        }
+        XCTAssertTrue(app.staticTexts["演習結果"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["100%"].exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "単一選択")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "複数選択")).firstMatch.exists)
+        capture("06-result")
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    func testHistoryExportAndImportPicker() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["設定"].tap()
+        XCTAssertFalse(app.staticTexts["Web版から引き継ぐ"].exists)
+        XCTAssertFalse(app.links["Web版を開く"].exists)
+
+        app.buttons["学習履歴を保存"].tap()
+        XCTAssertTrue(app.buttons["JSONファイルを共有"].waitForExistence(timeout: 5))
+        app.buttons["学習履歴を読み込む"].tap()
+        XCTAssertTrue(app.buttons["キャンセル"].waitForExistence(timeout: 5))
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(app.buttons["学習履歴を読み込む"].exists)
+    }
+
+    func testMicrosoftLearnOpensExternalBrowser() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["演習"].tap()
+        app.buttons["mode-basic15"].tap()
+
+        let answer = app.buttons["answerButton"]
+        XCTAssertTrue(answer.waitForExistence(timeout: 5))
+        for index in 0..<5 where !answer.isEnabled {
+            let choice = app.buttons["choice-\(index)"]
+            if choice.exists { choice.tap() }
+        }
+        XCTAssertTrue(answer.isEnabled)
+        for _ in 0..<6 where !answer.isHittable { app.swipeUp() }
+        answer.tap()
+
+        let learn = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Microsoft Learnで仕様を確認"))
+            .firstMatch
+        for _ in 0..<10 where !learn.isHittable { app.swipeUp() }
+        XCTAssertTrue(learn.isHittable)
+        learn.tap()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(safari.waitForExistence(timeout: 10))
+    }
+
     func testNativeQuizShowsFeedbackOnlyAfterAnswer() {
         let app = XCUIApplication()
         app.launch()
@@ -23,15 +127,38 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(app.buttons["nextButton"].exists)
         let save = app.buttons["saveQuestionButton"]
         XCTAssertTrue(save.exists)
-        save.tap()
+        if !app.staticTexts["保存済み・解除する"].exists { save.tap() }
         XCTAssertTrue(app.staticTexts["保存済み・解除する"].exists)
 
         app.buttons["終了"].tap()
         app.buttons["演習を終了"].tap()
+        app.terminate()
+        app.launch()
+        app.tabBars.buttons["演習"].tap()
         for _ in 0..<4 where !app.buttons["mode-saved"].exists { app.swipeUp() }
         XCTAssertTrue(app.buttons["mode-saved"].waitForExistence(timeout: 5))
         app.buttons["mode-saved"].tap()
         XCTAssertTrue(app.buttons["choice-0"].waitForExistence(timeout: 5))
+    }
+
+    func testCodeQuestionOpensAndShowsFeedback() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["演習"].tap()
+        let codeMode = app.buttons["mode-code"]
+        for _ in 0..<6 where !codeMode.isHittable { app.swipeUp() }
+        XCTAssertTrue(codeMode.isHittable)
+        codeMode.tap()
+
+        XCTAssertTrue(app.staticTexts["コード"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["コードは左右にスクロールできます。"].exists)
+        let answer = app.buttons["answerButton"]
+        XCTAssertFalse(answer.isEnabled)
+        app.buttons["choice-0"].tap()
+        for _ in 0..<5 where !answer.isHittable { app.swipeUp() }
+        XCTAssertTrue(answer.isEnabled)
+        answer.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["answerFeedback"].waitForExistence(timeout: 5))
     }
 
     func testObjectiveMapShowsAllTopics() {

@@ -15,6 +15,14 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -dest
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO test
 ```
 
+実機の検証では、既存の `com.minetoshi.dp700dojo` の履歴を触らないよう、`DP700_APP_BUNDLE_ID=com.minetoshi.dp700dojo.qa` を指定して別アプリとしてビルド・テストします。XcodeのAccountsで開発チームにサインインし、接続端末をペアリングした後、端末のUDIDとチームIDを指定します。QAアプリのテストは履歴を初期化するため、本番用IDで `xcodebuild test` を実行しないでください。
+
+```sh
+xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+  -destination 'platform=iOS,id=<iPhoneのUDID>' -allowProvisioningUpdates \
+  DEVELOPMENT_TEAM=<チームID> DP700_APP_BUNDLE_ID=com.minetoshi.dp700dojo.qa test
+```
+
 `node tests/native.cjs` は220問の内訳、除外ID、出典URL、XcodeターゲットにWebViewやWebアセットが入らないことを検査します。旧Web画面の回帰確認用に `npm run web:fixture` を残していますが、生成物はiOSアプリへ組み込みません。
 
 候補296問の原稿は `audit/content-lock.json` で固定しています。設問、選択肢、正答、解説、コード、参照URLなどが変わると監査とビルドが失敗します。変更時は対象IDの内容・正答・根拠・作成経緯を再確認し、対象IDのハッシュだけを更新して差分をレビューしてください。`node scripts/overlap-audit.cjs` は販売用と除外済みの問題を照合します。検査結果は [audit/overlap-report.json](audit/overlap-report.json) に残りますが、独立作成の証明にはなりません。
@@ -23,12 +31,12 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -dest
 
 履歴はApplication Support内のJSONへ保存します。旧Capacitor版と同じBundle Identifierで更新した場合、初回起動時に旧版WebKitのローカルストレージSQLiteから回答履歴、試験日、復元用バックアップを**コピー**します。旧データは削除しません。移行できない場合は画面に知らせます。シミュレーター上の旧版履歴4件、試験日、バックアップの移行を確認済みです。実機での自動移行は未確認です。
 
-Web版の履歴はWeb版の「学習履歴を保存」でJSONを書き出し、ネイティブアプリの設定画面で読み込みます。読み込み前のアプリ履歴と試験日、保存した問題は自動バックアップされ、復元できます。Web版にしかない問題IDも記録には残しますが、販売用220問の進捗には含めません。アプリ削除前には履歴を書き出してください。
+アプリの履歴は設定画面からJSONで保存・読み込みできます。読み込み前のアプリ履歴と試験日、保存した問題は自動バックアップされ、復元できます。機種変更やアプリ削除の前に履歴を保存してください。Web版からアプリへ履歴を引き継ぐ導線は設けません。
 
 ## Web版の終了
 
-Web版589問と公開URLは、ネイティブ版の実機確認・履歴移行・App Store公開まで維持します。終了方法は [WEB_RETIREMENT.md](WEB_RETIREMENT.md) に記載します。公開リポジトリのGit履歴や既存クローンから問題を消すことはできません。
+Web版589問と公開URLは、ネイティブ版の実機確認・App Store公開まで維持します。終了方法は [WEB_RETIREMENT.md](WEB_RETIREMENT.md) に記載します。公開リポジトリのGit履歴や既存クローンから問題を消すことはできません。
 
 ## 公開前ゲート
 
-候補296問から `C-SQL-09` と定型・重複の75問を除いた220問です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。販売者による原稿・コードの権利証跡の最終確認、実機、署名済みArchive、TestFlight、App Store Connectの契約・価格・審査提出は残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
+候補296問から `C-SQL-09` と定型・重複の75問を除いた220問です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。iPhone 17実機でQAアプリの署名付きビルド・起動、単体9件、UI5件、撮影テスト、通信遮断下の演習、履歴JSON保存・読み込み・復元、Safariへの外部リンクを確認しました。旧版の実機移行は未確認です。販売者による原稿・コードの権利証跡の最終確認、App Store配布署名のためのApple契約更新への同意、TestFlight、App Store Connectの価格・審査提出も残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
