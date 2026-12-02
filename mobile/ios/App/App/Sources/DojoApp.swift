@@ -61,7 +61,7 @@ struct HomeView: View {
                     Text("DP-700 問題道場").font(.largeTitle.bold())
                     Text("試験日から逆算して、今日の学習を進める。")
                         .font(.subheadline).foregroundStyle(.white.opacity(0.9))
-                    Text("独自演習\(store.all.count)問 ・ オフライン対応")
+                    Text("演習\(store.all.count)問 ・ オフライン対応")
                         .font(.caption.bold())
                         .padding(.horizontal, 12).padding(.vertical, 8)
                         .background(.white.opacity(0.15), in: Capsule())
@@ -573,7 +573,7 @@ struct SettingsView: View {
                 Button("履歴リセット", role: .destructive) { confirmReset = true }
             }
             Section("アプリについて") {
-                Text("独自演習\(store.all.count)問を端末に収録。広告・アカウント・アプリ内課金はありません。Microsoft公式アプリではありません。")
+                Text("演習\(store.all.count)問を端末に収録。広告・アカウント・アプリ内課金はありません。Microsoft公式アプリではありません。")
                     .font(.footnote)
                 NavigationLink("サポート") { SupportView() }
                 NavigationLink("プライバシー") { PrivacyView() }
