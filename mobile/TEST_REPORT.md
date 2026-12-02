@@ -6,7 +6,9 @@
 - 本番用の学習履歴を守るため、`DP700_APP_BUNDLE_ID=com.minetoshi.dp700dojo.qa` を指定できるようにした。QAアプリは別の端末内領域を使う。既存の単体テストは履歴を初期化するため、本番用IDで実行しない。
 - Xcode 26.4でiPhone 17宛ての署名付きDebugビルドに成功し、QAアプリをインストール・起動した。テストターゲットには実機署名に必要なInfo.plist自動生成を追加した。実機のSwift単体9件、UI5件は別々の `xcodebuild test` でそれぞれ終了コード0、失敗0。初回の一括実行ではUI5件は通過したが、続く単体ランナーの起動が一時的に失敗して全体の終了コード65となった。単体・UIを分けて再実行すると両方成功した。
 - 実機のUIテストで、コード問題、回答前の送信不可、回答後の正誤表示、複数選択、結果、保存問題の再起動後の表示、49テーマ一覧を操作した。追加の撮影テストは終了コード0で通過し、7枚を [screenshots/iphone17-ios27-20261202](screenshots/iphone17-ios27-20261202) に保存。解像度は1206×2622で、Appleの[Dynamic Island中画面の指定](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)に含まれる。画像目視で結果画面の `single` / `multi` 表示に気づき、日本語へ修正して実機で再撮影した。
-- XcodeのDevice Conditionsで実機に100% packet lossを適用できたが、その状態でのテストランナー起動は開発証明書の信頼確認に失敗した。条件は解除済み。通信損失下でのアプリ演習そのものは未確認。実機の共有シート・JSON読み込みUI、外部リンク、旧版自動移行も未実施。
+- 実機のQAアプリで「学習履歴を保存」→共有シート→「“ファイル”に保存」を操作。アプリ再起動後に「学習履歴を読み込む」でそのJSONを選択し、読み込み成功表示と「直前の履歴を復元」の操作をXCUITestで確認した。検証用JSONは実機の「ファイル」に残る。旧Capacitor版からの実機自動移行は未実施。
+- XcodeのDevice Conditionsで実機に100% packet lossを適用。先にアプリとテストランナーを起動した状態で通信を遮断し、演習開始、選択、回答、正誤表示、終了までXCUITestが通過した。終了後に通信条件を解除。遮断状態でテストランナーを最初から起動する方法は開発証明書の信頼確認で失敗したが、アプリ操作のオフライン検査は成功した。設定画面の「Web版を開く」からSafariが開くことも実機XCUITestで確認した。
+- 本番ID `com.minetoshi.dp700dojo` のRelease ArchiveをApple Development証明書で署名して作成成功。App Store Connect用のIPA書き出しはAppleの `PLA Update available` と配布用プロファイル未取得で失敗。Apple Developer Program License Agreementの更新への同意は販売者が行う。Archiveは提出可能な配布署名済みIPAではない。
 - 別IDのiPhone 17 Pro Simulator（iOS 26.4）でSwift単体9件・UI5件が通過、失敗0。追加UIテストでコード問題の表示・回答、保存問題がアプリ再起動後も残ることを確認。ログは `/tmp/dp700-physical-qa-sim-test2.log`。販売用220問・除外76問とネイティブ同梱検査も通過。
 
 ## 2026-11-27 ダークモード表示の修正
@@ -103,7 +105,7 @@
 
 ## 未実施・制限
 
-- 接続済みiPhone 13とiPhone 17は、2026-11-25の `devicectl` で両方 `unavailable`。SwiftUI版の実機インストール・操作、機内モード、実機でのiOS共有シート・ファイル取り込み・旧版自動移行・外部リンク、実機からのApp Storeスクリーンショットは未実施。
-- このMacには有効なApple Development証明書があるが、XcodeプロジェクトのTeamは未設定で、このアプリIDのプロビジョニングプロファイルは見つからなかった。署名付きArchive、TestFlight、App Store Connectへの登録・審査提出は未実施。
+- iPhone 17のQAアプリでは実機操作・通信遮断下の演習・履歴JSON保存/読み込み/復元・Web外部リンク・実機スクリーンショットを確認済み。旧Capacitor版からの実機自動移行は未実施（複製シミュレーターで確認済み）。
+- 本番IDのRelease ArchiveはApple Development証明書で署名して作成した。App Store配布署名済みIPA、TestFlight、App Store Connectへの審査提出は未実施。IPA書き出しはApple Developer Program License Agreementの更新への所有者同意待ち。
 - このMacにはJava Runtimeがなく、ローカルPySpark検査は起動できなかった。CIのUbuntuジョブでは実行する。
-- Microsoft LearnのHTTP 200や既存の2026-11-16監査は、295問の公式個別解答・現行仕様を全件再確認した証拠ではない。販売者による原稿とコードの作成経緯・権利確認が残る。
+- Microsoft LearnのHTTP 200や既存の監査は、販売用220問のMicrosoft公式個別解答や著作権を保証しない。販売者による原稿とコードの作成経緯・権利確認が残る。

@@ -64,6 +64,19 @@ final class DojoUITests: XCTestCase {
         add(attachment)
     }
 
+    func testHistoryExportAndImportPicker() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["設定"].tap()
+
+        app.buttons["学習履歴を保存"].tap()
+        XCTAssertTrue(app.buttons["JSONファイルを共有"].waitForExistence(timeout: 5))
+        app.buttons["学習履歴を読み込む"].tap()
+        XCTAssertTrue(app.buttons["キャンセル"].waitForExistence(timeout: 5))
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(app.buttons["学習履歴を読み込む"].exists)
+    }
+
     func testNativeQuizShowsFeedbackOnlyAfterAnswer() {
         let app = XCUIApplication()
         app.launch()
