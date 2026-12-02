@@ -95,7 +95,9 @@ final class DojoUITests: XCTestCase {
         for _ in 0..<6 where !answer.isHittable { app.swipeUp() }
         answer.tap()
 
-        let learn = app.links["Microsoft Learnで仕様を確認"]
+        let learn = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Microsoft Learnで仕様を確認"))
+            .firstMatch
         for _ in 0..<10 where !learn.isHittable { app.swipeUp() }
         XCTAssertTrue(learn.isHittable)
         learn.tap()
