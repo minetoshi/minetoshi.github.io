@@ -8,6 +8,7 @@ const names = ['DP700_QUESTIONS', 'DP700_BASICS', 'DP700_INTERMEDIATE', 'DP700_A
 const excluded = new Map(require('../commercial-exclusions.json').map(row => [row.id, row.reason]));
 const prior = new Map(require('../../dp700/audit/question-ledger.json').items.map(row => [row.id, row]));
 const sources = new Map(require('../../dp700/audit/source-checks.json').map(row => [row.url, row]));
+const sourceStatus = require('../audit/source-status-20261203.json');
 const coreARevisions = new Set(['O02-A', 'O03-A', 'O04-A', 'O05-A', 'O06-A', 'O07-A', 'O08-A', 'O09-A', 'O10-A', 'O11-A', 'O12-A', 'O18-A', 'O19-A', 'O20-A', 'O22-A', 'O30-A', 'O40-A', 'O42-A', 'O50-A', 'O51-A', 'O52-A']);
 const stagedRevisions = new Set(['ADV-23', 'ADV-25']);
 const all = names.flatMap(bank => banks[bank]
@@ -60,6 +61,14 @@ const rows = all.map(({ bank, q }) => {
 });
 for (const [id] of excluded) if (!ids.has(id)) errors.push(`Unknown excluded ID: ${id}`);
 if (rows.length !== 296) errors.push(`Expected baseline 296, found ${rows.length}`);
+const includedRows = rows.filter(row => row.included);
+const includedSources = new Set(includedRows.map(row => row.source));
+const checkedSources = new Map(sourceStatus.sources.map(row => [row.url, row]));
+if (sourceStatus.includedQuestionCount !== includedRows.length ||
+    sourceStatus.uniqueSourceCount !== includedSources.size ||
+    checkedSources.size !== sourceStatus.sources.length) errors.push('Learn source status count mismatch');
+for (const url of includedSources) if (checkedSources.get(url)?.status !== 200) errors.push(`Learn source needs a fresh HTTP check: ${url}`);
+for (const url of checkedSources.keys()) if (!includedSources.has(url)) errors.push(`Stale Learn source status: ${url}`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 const report = {
   baseline: 'origin/main b908fd3', date: '2026-11-26',

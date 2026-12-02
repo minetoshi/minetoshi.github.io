@@ -1,0 +1,398 @@
+{
+  "checkedAt": "2026-12-02T23:39:48.208109+00:00",
+  "note": "HTTP HEAD accessibility only. This is not semantic answer validation, an official individual answer check, or copyright clearance.",
+  "includedQuestionCount": 220,
+  "uniqueSourceCount": 78,
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-compute",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-compute"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-best-practices",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-best-practices"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-stateful-processing",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-stateful-processing"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-admin-settings",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-admin-settings"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-compute",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-compute"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/create-alerts-for-pipeline-runs",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/create-alerts-for-pipeline-runs"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/create-apache-airflow-jobs",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/create-apache-airflow-jobs"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-data-factory",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-data-factory"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/parameters",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/parameters"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-troubleshoot-guide",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-troubleshoot-guide"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-incremental-copy-data-warehouse-lakehouse",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-incremental-copy-data-warehouse-lakehouse"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/develop-warehouse-project",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/develop-warehouse-project"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dynamic-data-masking",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dynamic-data-masking"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/security",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/security"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/prepare-transform-data",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/fundamentals/prepare-transform-data"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/store-data",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/fundamentals/store-data"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/domains",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/governance/domains"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/governance/information-protection"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/mirroring/overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/security/table-column-row-security",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/onelake/security/table-column-row-security"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/process-data-streams-using-transformations",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-hub/process-data-streams-using-transformations"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/dashboard-real-time-create",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/dashboard-real-time-create"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/eventhouse",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/eventhouse"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/manage-monitor-eventhouse",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/manage-monitor-eventhouse"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/query-acceleration-overview",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/query-acceleration-overview"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/management/show-external-table-operations-query-acceleration-statistics?view=microsoft-fabric",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/management/show-external-table-operations-query-acceleration-statistics?view=microsoft-fabric"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/avg-aggregation-function",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/avg-aggregation-function"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/best-practices",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/best-practices"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/bin-function",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/bin-function"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/join-inner",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/join-inner"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/project-operator",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/project-operator"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/kusto/query/where-operator",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/kusto/query/where-operator"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/case-transact-sql",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/case-transact-sql"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/coalesce-transact-sql",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/coalesce-transact-sql"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/stream-analytics-query/windowing-azure-stream-analytics",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/stream-analytics-query/windowing-azure-stream-analytics"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-notebooks/",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-notebooks/"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-tsql/",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-tsql/"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/use-apache-spark-work-files-lakehouse/4-dataframe",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/training/modules/use-apache-spark-work-files-lakehouse/4-dataframe"
+    }
+  ]
+}
