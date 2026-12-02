@@ -402,7 +402,7 @@ struct ResultView: View {
                             Text("形式別").font(.headline)
                             ForEach(Array(Set(result.results.map(\.type))).sorted(), id: \.self) { type in
                                 let rows = result.results.filter { $0.type == type }
-                                Text("\(type)  \(rows.filter(\.correct).count)/\(rows.count)")
+                                Text("\(Question.label(for: type))  \(rows.filter(\.correct).count)/\(rows.count)")
                                     .font(.subheadline)
                             }
                         }

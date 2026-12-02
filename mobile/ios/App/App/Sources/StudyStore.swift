@@ -28,7 +28,8 @@ struct Question: Decodable, Identifiable {
 
     var options: [String] { type == "order" ? orderItems ?? [] : choices ?? [] }
     var requiredSelection: Int { type == "multi" ? (selectCount ?? answers?.count ?? 1) : 1 }
-    var typeLabel: String { ["single": "単一選択", "multi": "複数選択", "case": "ケース", "code": "コード", "order": "並べ替え"][type] ?? type }
+    static func label(for type: String) -> String { ["single": "単一選択", "multi": "複数選択", "case": "ケース", "code": "コード", "order": "並べ替え"][type] ?? type }
+    var typeLabel: String { Self.label(for: type) }
 }
 
 struct ItemStat: Codable {

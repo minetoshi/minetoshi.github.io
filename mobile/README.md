@@ -39,4 +39,4 @@ Web版589問と公開URLは、ネイティブ版の実機確認・履歴移行�
 
 ## 公開前ゲート
 
-候補296問から `C-SQL-09` と定型・重複の75問を除いた220問です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。販売者による原稿・コードの権利証跡の最終確認、実機、署名済みArchive、TestFlight、App Store Connectの契約・価格・審査提出は残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
+候補296問から `C-SQL-09` と定型・重複の75問を除いた220問です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。iPhone 17実機でQAアプリの署名付きビルド・起動、単体9件、UI5件、撮影テストを確認しました。通信損失下での演習、共有・読み込みUI、外部リンク、旧版の実機移行は未確認です。販売者による原稿・コードの権利証跡の最終確認、提出用の署名済みArchive、TestFlight、App Store Connectの契約・価格・審査提出も残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
