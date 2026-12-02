@@ -15,6 +15,14 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -dest
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO test
 ```
 
+実機の検証では、既存の `com.minetoshi.dp700dojo` の履歴を触らないよう、`DP700_APP_BUNDLE_ID=com.minetoshi.dp700dojo.qa` を指定して別アプリとしてビルド・テストします。XcodeのAccountsで開発チームにサインインし、接続端末をペアリングした後、端末のUDIDとチームIDを指定します。QAアプリのテストは履歴を初期化するため、本番用IDで `xcodebuild test` を実行しないでください。
+
+```sh
+xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+  -destination 'platform=iOS,id=<iPhoneのUDID>' -allowProvisioningUpdates \
+  DEVELOPMENT_TEAM=<チームID> DP700_APP_BUNDLE_ID=com.minetoshi.dp700dojo.qa test
+```
+
 `node tests/native.cjs` は220問の内訳、除外ID、出典URL、XcodeターゲットにWebViewやWebアセットが入らないことを検査します。旧Web画面の回帰確認用に `npm run web:fixture` を残していますが、生成物はiOSアプリへ組み込みません。
 
 候補296問の原稿は `audit/content-lock.json` で固定しています。設問、選択肢、正答、解説、コード、参照URLなどが変わると監査とビルドが失敗します。変更時は対象IDの内容・正答・根拠・作成経緯を再確認し、対象IDのハッシュだけを更新して差分をレビューしてください。`node scripts/overlap-audit.cjs` は販売用と除外済みの問題を照合します。検査結果は [audit/overlap-report.json](audit/overlap-report.json) に残りますが、独立作成の証明にはなりません。

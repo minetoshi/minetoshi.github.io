@@ -21,11 +21,13 @@ targets:
         CFBundleDisplayName: DP-700 問題道場
         LSRequiresIPhoneOS: true
         UILaunchStoryboardName: LaunchScreen
+        UIUserInterfaceStyle: Light
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.minetoshi.dp700dojo
+        DP700_APP_BUNDLE_ID: com.minetoshi.dp700dojo
+        PRODUCT_BUNDLE_IDENTIFIER: $(DP700_APP_BUNDLE_ID)
         PRODUCT_NAME: App
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"

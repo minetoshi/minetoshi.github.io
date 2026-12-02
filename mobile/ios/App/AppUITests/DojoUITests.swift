@@ -23,15 +23,38 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(app.buttons["nextButton"].exists)
         let save = app.buttons["saveQuestionButton"]
         XCTAssertTrue(save.exists)
-        save.tap()
+        if !app.staticTexts["保存済み・解除する"].exists { save.tap() }
         XCTAssertTrue(app.staticTexts["保存済み・解除する"].exists)
 
         app.buttons["終了"].tap()
         app.buttons["演習を終了"].tap()
+        app.terminate()
+        app.launch()
+        app.tabBars.buttons["演習"].tap()
         for _ in 0..<4 where !app.buttons["mode-saved"].exists { app.swipeUp() }
         XCTAssertTrue(app.buttons["mode-saved"].waitForExistence(timeout: 5))
         app.buttons["mode-saved"].tap()
         XCTAssertTrue(app.buttons["choice-0"].waitForExistence(timeout: 5))
+    }
+
+    func testCodeQuestionOpensAndShowsFeedback() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["演習"].tap()
+        let codeMode = app.buttons["mode-code"]
+        for _ in 0..<6 where !codeMode.isHittable { app.swipeUp() }
+        XCTAssertTrue(codeMode.isHittable)
+        codeMode.tap()
+
+        XCTAssertTrue(app.staticTexts["コード"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["コードは左右にスクロールできます。"].exists)
+        let answer = app.buttons["answerButton"]
+        XCTAssertFalse(answer.isEnabled)
+        app.buttons["choice-0"].tap()
+        for _ in 0..<5 where !answer.isHittable { app.swipeUp() }
+        XCTAssertTrue(answer.isEnabled)
+        answer.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["answerFeedback"].waitForExistence(timeout: 5))
     }
 
     func testObjectiveMapShowsAllTopics() {

@@ -313,13 +313,14 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DP700_APP_BUNDLE_ID = com.minetoshi.dp700dojo;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.minetoshi.dp700dojo;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DP700_APP_BUNDLE_ID)";
 				PRODUCT_NAME = App;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -424,13 +425,14 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DP700_APP_BUNDLE_ID = com.minetoshi.dp700dojo;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.minetoshi.dp700dojo;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DP700_APP_BUNDLE_ID)";
 				PRODUCT_NAME = App;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
