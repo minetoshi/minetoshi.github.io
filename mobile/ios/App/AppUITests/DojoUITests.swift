@@ -68,6 +68,8 @@ final class DojoUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         app.tabBars.buttons["設定"].tap()
+        XCTAssertFalse(app.staticTexts["Web版から引き継ぐ"].exists)
+        XCTAssertFalse(app.links["Web版を開く"].exists)
 
         app.buttons["学習履歴を保存"].tap()
         XCTAssertTrue(app.buttons["JSONファイルを共有"].waitForExistence(timeout: 5))
@@ -75,6 +77,30 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(app.buttons["キャンセル"].waitForExistence(timeout: 5))
         app.buttons["キャンセル"].tap()
         XCTAssertTrue(app.buttons["学習履歴を読み込む"].exists)
+    }
+
+    func testMicrosoftLearnOpensExternalBrowser() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["演習"].tap()
+        app.buttons["mode-basic15"].tap()
+
+        let answer = app.buttons["answerButton"]
+        XCTAssertTrue(answer.waitForExistence(timeout: 5))
+        for index in 0..<5 where !answer.isEnabled {
+            let choice = app.buttons["choice-\(index)"]
+            if choice.exists { choice.tap() }
+        }
+        XCTAssertTrue(answer.isEnabled)
+        for _ in 0..<6 where !answer.isHittable { app.swipeUp() }
+        answer.tap()
+
+        let learn = app.links["Microsoft Learnで仕様を確認"]
+        for _ in 0..<10 where !learn.isHittable { app.swipeUp() }
+        XCTAssertTrue(learn.isHittable)
+        learn.tap()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(safari.waitForExistence(timeout: 10))
     }
 
     func testNativeQuizShowsFeedbackOnlyAfterAnswer() {

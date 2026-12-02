@@ -1,4 +1,11 @@
-# 検証記録（2026-12-02）
+# 検証記録（2026-12-03）
+
+## 2026-12-03 Web版移行導線の削除
+
+- Web版からアプリへの履歴引き継ぎは不要との指定に合わせ、設定画面の移行セクションとWeb版リンク、サポート文中の移行案内を削除。アプリのJSON保存・読み込み・復元と、旧iPhone版の端末内履歴コピーは維持した。
+- iPhone 17実機（QA用Bundle ID）で、Web版移行セクションとリンクがないこと、JSON保存後も読み込み用ファイル選択画面を開けることをXCUITestで確認。1件通過、失敗0。結果は `/tmp/dp700-web-history-removal.xcresult`。
+- 同じ実機で演習に回答し、解説の「Microsoft Learnで仕様を確認」からSafariが開くことをXCUITestで確認。1件通過、失敗0。結果は `/tmp/dp700-learn-link-test.xcresult`。リンク先ページの内容や到達性はこのテストの対象外。
+- `node mobile/scripts/audit.cjs` は候補296問・販売用220問・除外76問、`node mobile/tests/native.cjs` はSwiftUI同梱220問・49テーマ・WebView非搭載で通過。
 
 ## 2026-12-02 iPhone 17実機検証
 

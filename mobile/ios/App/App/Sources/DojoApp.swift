@@ -561,6 +561,8 @@ struct SettingsView: View {
     var body: some View {
         List {
             Section("学習履歴") {
+                Text("履歴は端末内に保存します。機種変更前にJSONで保存できます。読み込み前の履歴は復元用に残します。")
+                    .font(.footnote)
                 Button("学習履歴を保存") {
                     do { exportURL = try store.exportURL() }
                     catch { message = "保存用ファイルを作成できませんでした。" }
@@ -569,11 +571,6 @@ struct SettingsView: View {
                 Button("学習履歴を読み込む") { importing = true }
                 if store.hasBackup { Button("直前の履歴を復元") { confirmRestore = true } }
                 Button("履歴リセット", role: .destructive) { confirmReset = true }
-            }
-            Section("Web版から引き継ぐ") {
-                Text("旧iPhone版の端末内履歴は初回起動時に自動でコピーします。Web版の履歴は、Web版を閉じる前に「学習履歴を保存」からJSONを書き出し、ここで読み込んでください。読み込み前のアプリ履歴と試験日は自動でバックアップします。")
-                    .font(.footnote)
-                Link("Web版を開く", destination: URL(string: "https://minetoshi.github.io/dp700/")!)
             }
             Section("アプリについて") {
                 Text("独自演習\(store.all.count)問を端末に収録。広告・アカウント・アプリ内課金はありません。Microsoft公式アプリではありません。")
@@ -620,7 +617,7 @@ struct SupportView: View {
                 Link("fitmo.app@gmail.com", destination: URL(string: "mailto:fitmo.app@gmail.com")!)
             }
             Section("履歴") {
-                Text("履歴は端末内に保存します。Web版からはJSONファイルを読み込めます。アプリを削除する前に履歴を書き出してください。")
+                Text("履歴は端末内に保存します。アプリを削除する前に履歴をJSONで保存してください。保存したJSONは設定画面から読み込めます。")
             }
             Section("オフライン") {
                 Text("問題と解説は通信なしで利用できます。Microsoft Learnなどの外部資料には通信が必要です。")

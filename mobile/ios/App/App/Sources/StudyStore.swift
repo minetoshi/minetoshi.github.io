@@ -160,7 +160,7 @@ struct QuizSummary {
         migrationMarkerURL = support.appendingPathComponent("legacy-migration-disabled")
         if !FileManager.default.fileExists(atPath: historyURL.path) && !FileManager.default.fileExists(atPath: migrationMarkerURL.path) {
             switch LegacyHistoryImporter.copyIfPresent(to: historyURL, backup: backupURL) {
-            case .failed: notice = "旧版の履歴を自動で移せませんでした。旧版またはWeb版で保存したJSONを設定画面から読み込んでください。"
+            case .failed: notice = "旧iPhone版の履歴を自動で移せませんでした。旧版で保存したJSONがあれば設定画面から読み込んでください。"
             case .copied, .notFound: break
             }
         }
