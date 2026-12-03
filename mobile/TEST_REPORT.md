@@ -1,5 +1,11 @@
 # 検証記録（2026-12-03）
 
+## 2026-12-03 外部資料リンクの到達性再確認
+
+- 販売用220問の参照先を再集計すると、Microsoft LearnのURLは78件。2026-11-23の76件から、改訂した問題の参照先2件が増えていた。78件すべてをHTTP HEADで再確認し、HTTP 200、リダイレクト0件。結果は [audit/source-status-20261203.json](audit/source-status-20261203.json)。URL到達性は問題の正答や権利を保証しない。Appleへの配布用書き出しも再試行したが、`PLA Update available` と配布用プロファイル未取得が継続。
+- 新たに加わった参照先2件は本文も確認。`O04-A` は[Airflow job作成・DAG実行・監視](https://learn.microsoft.com/en-us/fabric/data-factory/create-apache-airflow-jobs)を仕様照合し、ランタイムは[workspace settings](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-workspace-settings)、接続は[Fabric item実行の手順](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-run-fabric-item-job)で補足確認した。接続設定は実行対象に応じた操作で、すべてのDAGの必須条件とは扱わない。`O50-B` は[Copy activity性能ガイド](https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide)で、並列度が単一活動内のスレッド数の上限であり、intelligent throughput optimizationと別項目であることを確認。いずれもMicrosoft Learnの製品仕様との照合であり、Microsoft公式の個別設問解答ではない。
+- Xcode 26.4のiPhone 17 Pro Simulatorで通常のRelease版をComputer Use操作し、設定→サポート→戻る→プライバシーの遷移、表示、戻るボタンを目視確認。iPhone 17実機は`devicectl`でunavailableのまま。
+
 ## 2026-12-03 Release表示とサポート文言
 
 - サポートページから、廃止したWeb版履歴移行手順とWeb演習への戻りリンクを削除。プライバシーページもWeb演習への戻りリンクを削除し、Web版終了後も各ページを独立して読めるようにした。両URLはHTTPSでHTTP 200を確認。
