@@ -4,6 +4,7 @@
   "version": "2.0.0",
   "scripts": {
     "build": "node scripts/build-native.cjs",
+    "release:check": "node scripts/check-release.cjs",
     "ios:project": "npm run build && xcodegen generate -s ios/App/project.yml",
     "ios:build": "npm run build && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build",
     "web:fixture": "node scripts/build.cjs"
