@@ -36,8 +36,12 @@ function validateRelease(sourcePath, approvalPath, outputPath = bundledPath) {
   const domains = new Set(['分析ソリューションの実装と管理', 'データの取り込みと変換', '分析ソリューションの監視と最適化']);
   const bankCounts = Object.fromEntries(['core', 'basic', 'intermediate', 'advanced', 'bridge']
     .map(name => [name, bank.questions.filter(q => q.bank === name).length]));
+  const mockReady = [...domains].every(domain => core.filter(q => q.domain === domain).length >= 15);
+  const hardestReady = core.filter(q => q.difficulty === 'Hard' ||
+    ['case', 'multi', 'code', 'order'].includes(q.type)).length >= 25;
   if (JSON.stringify(bankCounts) !== JSON.stringify({ core: 142, basic: 15, intermediate: 15, advanced: 30, bridge: 18 }) ||
       core.filter(q => q.type === 'code').length < 20 ||
+      !mockReady || !hardestReady ||
       !['multi', 'order'].every(type => bank.questions.some(q => q.type === type)) ||
       !Object.keys(bank.objectiveLabels).every(id => core.some(q => q.objectiveId === id))) {
     throw new Error('Release bank does not support the advertised stage modes, 45-question exam, code questions and 49 themes');
