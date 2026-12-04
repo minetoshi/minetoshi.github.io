@@ -20,6 +20,7 @@ jobs:
       - run: node mobile/scripts/overlap-audit.cjs
       - run: node mobile/scripts/build-native.cjs
       - run: node mobile/tests/native.cjs
+      - run: node mobile/tests/release-gate.cjs
       - run: node mobile/scripts/build.cjs
       - run: pip install pyspark==3.5.3
       - run: python -P dp700/tests/pyspark.py

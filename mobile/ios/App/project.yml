@@ -7,6 +7,15 @@ targets:
   App:
     type: application
     platform: iOS
+    preBuildScripts:
+      - name: Verify production release content
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+        script: |
+          if [ "$CONFIGURATION" = "Release" ] && [ "$PRODUCT_BUNDLE_IDENTIFIER" = "com.minetoshi.dp700dojo" ]; then
+            if [ -x /opt/homebrew/bin/node ]; then NODE=/opt/homebrew/bin/node; else NODE=node; fi
+            "$NODE" "$PROJECT_DIR/../../scripts/check-release.cjs"
+          fi
     sources:
       - path: App/Sources
       - path: App/Resources

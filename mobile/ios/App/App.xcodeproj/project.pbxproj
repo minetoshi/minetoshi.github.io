@@ -129,6 +129,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = FFC1863BD4026D2C17CBE82B /* Build configuration list for PBXNativeTarget "App" */;
 			buildPhases = (
+				5D53DAF8358CD6792C36F9DE /* Verify production release content */,
 				B77F0AF073564580D75A2CF1 /* Sources */,
 				37BFF6A8CB5CC7FA21AD3FA3 /* Resources */,
 			);
@@ -229,6 +230,29 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5D53DAF8358CD6792C36F9DE /* Verify production release content */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Verify production release content";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$CONFIGURATION\" = \"Release\" ] && [ \"$PRODUCT_BUNDLE_IDENTIFIER\" = \"com.minetoshi.dp700dojo\" ]; then\n  if [ -x /opt/homebrew/bin/node ]; then NODE=/opt/homebrew/bin/node; else NODE=node; fi\n  \"$NODE\" \"$PROJECT_DIR/../../scripts/check-release.cjs\"\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		049B66CF9C6C34AA66A24E6E /* Sources */ = {
