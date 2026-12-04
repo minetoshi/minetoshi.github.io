@@ -2,6 +2,7 @@ import XCTest
 
 final class DojoUITests: XCTestCase {
     func testCaptureAppStoreScreenshots() {
+        XCUIDevice.shared.press(.home)
         let app = XCUIApplication()
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["今日"].waitForExistence(timeout: 10))
