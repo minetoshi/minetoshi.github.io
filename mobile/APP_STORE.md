@@ -1,4 +1,4 @@
-# App Store提出メモ（2026-12-03）
+# App Store提出メモ（2026-12-04）
 
 ## 商品と表示
 
@@ -19,7 +19,7 @@
 4. 回答後の緑・赤の正誤表示、解説、保存操作
 5. 最終スコアと分野別結果、間違い復習
 
-2026-12-02にiPhone 17実機（iOS 27.2.1、SwiftUI QAビルド）から7枚を [screenshots/iphone17-ios27-20261202](screenshots/iphone17-ios27-20261202) に作成した。1206×2622ピクセルはAppleの[Dynamic Island中画面の指定](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)に含まれる。2026-12-03に「独自演習」の表示を「演習」へ変更したため、保存済み7枚は提出素材として使わず、最終Releaseビルドを実機で再撮影する。旧Capacitor画面のスクリーンショットを提出素材に混ぜない。
+2026-12-04にiPhone 17実機（iOS 27.2.1、SwiftUI QA用Release構成）で撮影テストを通し、7枚を [screenshots/iphone17-ios27-20261204](screenshots/iphone17-ios27-20261204) に保存した。1206×2622ピクセルはAppleの[Dynamic Island中画面の指定](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)に含まれる。画面上部に端末由来の「ChatGPTへ戻る」が表示されているため、この7枚は実機検証資料として扱い、App Store Connectへアップロードする前に同じRelease版をホーム画面から手動起動して再撮影する。2026-12-02の[旧画像](screenshots/iphone17-ios27-20261202)は変更前の「独自演習」を含むため提出に使わない。旧Capacitor画面の画像も混ぜない。
 
 ## App Privacyの回答根拠
 
@@ -32,6 +32,8 @@
 - 販売用220問が参照する78件のLearn URLは2026-12-03にHTTP 200を確認（[到達性記録](audit/source-status-20261203.json)）。これは意味的な正答検証ではない。個別公式解答確認は0件。販売者による原稿・コードの作成経緯と著作権の最終確認は未完了。
 - 296候補の全文をSHA-256で固定し、変更・未監査ID・欠落をCIで検出する。販売用220問と非商用由来293問の本文・選択肢・コード・解説を比較した重複検査では、全体・設問・コードの最大Dice係数0.8以上の組み合わせは0件。題材の重なりはあり、この検査は独立作成や権利許諾を証明しない。[作成経緯の再確認](audit/provenance-review-20261203.md)でも確証は得られず、販売者の確認は引き続き提出前の必須条件。
 - Xcode 26.4でシミュレーター向けDebugビルド、Swift単体9件、XCUITest 5件が成功。iPhone 17実機ではQA用の署名付きDebugビルド・インストール・起動、Swift単体9件、XCUITest 5件、通信遮断下の演習、履歴JSONのファイル保存・読み込み・復元、Microsoft LearnリンクからSafariを開く操作が成功し、実機画像7枚を取得した。Web版からの移行案内・リンクを削除した後も設定画面の履歴操作を再確認した。旧版のシミュレーターを複製し、履歴・試験日・バックアップの自動移行を確認。旧版自動移行の実機確認は未実施。2026-12-03に通常のReleaseビルドのシミュレーター表示と、テスト用設定を有効にしたReleaseのXCUITest 8件を確認。最新ソースの本番ID Release Archiveは開発用証明書で署名できたが、App Store用IPAの書き出しはAppleの `PLA Update available` と配布用プロファイル未取得で停止。TestFlightは未実施。
+- 2026-12-04、iPhone 17実機でQA用Release構成（テスト時のみ `ENABLE_TESTABILITY=YES`）のSwift単体9件・XCUITest 8件が全件通過。コード問題の次問、複数選択、最終スコア、保存復習、履歴JSONの共有・読み込み画面、Microsoft LearnからSafariへの遷移を確認。通常のRelease設定でも署名付きビルド・インストール・起動が成功。実機画像7枚を取得した。過去のDebug実機テストでは通信遮断下の演習と履歴JSONの保存・読み込み・復元が成功。旧版のシミュレーターを複製し、履歴・試験日・バックアップの自動移行を確認したが、旧版自動移行の実機確認は未実施。
+- Xcodeの証明書画面は2026-12-04にも `Unable to process request - PLA Update available` を表示。配布証明書・App Store用IPA・TestFlight・最終審査提出は未実施。所有者によるApple Developer Program License Agreement更新への同意後、配布署名を再試行する。
 - 有料アプリ契約、税務・銀行、価格、署名の本人操作、審査への最終提出はApple Developerアカウント保有者が行う。
 
 ## Web版の扱い

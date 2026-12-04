@@ -1,4 +1,12 @@
-# 検証記録（2026-12-03）
+# 検証記録（2026-12-04）
+
+## 2026-12-04 iPhone 17実機のRelease構成
+
+- iPhone 17（iOS 27.2.1、UDID末尾 `401C`）にQA用ID `com.minetoshi.dp700dojo.qa` のRelease構成を署名して実行。UIテスト時だけ `ENABLE_TESTABILITY=YES` を指定し、Swift単体9件とXCUITest 8件が全件通過した。結果は `/tmp/dp700-real-release-20261204-clean.xcresult`。コード問題の解説後に「次へ」を押して2問目に進む操作、複数選択、最終スコア、保存復習、履歴JSONの共有・読み込み画面、Microsoft LearnからSafariへの遷移を含む。通常のRelease設定も別途ビルド・インストール・起動成功。QA用IDのため既存の本番IDの学習履歴は変更していない。
+- 最初の実機テストでは端末のピクチャインピクチャ動画が画面上部を覆い、初級ボタン等へのタップとスクリーンショットに干渉した。動画が消えた後に全件再実行し、失敗0を確認。アプリの表示・ボタンの不具合として扱わない。
+- 撮影テストを実機で通し、1206×2622ピクセルの7枚を [screenshots/iphone17-ios27-20261204](screenshots/iphone17-ios27-20261204) に保存。画面上部にOSの「ChatGPTへ戻る」が残るため、App Store Connectへアップロードする最終素材は端末ホーム画面から通常Release版を起動して再撮影する。
+- 本番ID `com.minetoshi.dp700dojo` のRelease Archive `/tmp/dp700-production-20261204.xcarchive` を作成。Apple Development証明書で署名され、HTML/JS/Web資産は非同梱。App Store Connect向けのローカルIPA書き出しを再試行したが、Appleから `PLA Update available` と配布用プロファイル未取得が返り失敗。配布署名済みIPAとTestFlightは未実施。
+- 旧Capacitor版からの端末内自動移行は実機未実施。オフライン演習と履歴JSONの実際の保存・復元は以前のDebug実機テストで確認済みであり、このRelease構成では未再実施。
 
 ## 2026-12-03 Release版の回答導線とコード問題
 
