@@ -27,7 +27,7 @@
 
 ## 実施済みと残るゲート
 
-- SwiftUI版に220問を収録。XcodeターゲットにCapacitor、WebView、HTML/JavaScript、Webアセットは含めない。無料Web版589問は現時点で公開を維持する。購入者向けの設計は [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md) を参照。
+- SwiftUIのQA版に旧220問を収録。販売用には独自原稿へ全件差し替える。XcodeターゲットにCapacitor、WebView、HTML/JavaScript、Webアセットは含めない。無料Web版589問は現時点で公開を維持する。購入者向けの設計は [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md) を参照。
 - 候補296問をID別台帳化し、販売対象220問、除外76問。`C-SQL-09` はUNMASK構文の確証不足で保留。49件のケース問題と26件の設計問題は、設問Aと選択肢・正答が同一で有意な違いがなかったため除外。全IDと理由は [commercial-exclusions.json](commercial-exclusions.json) を参照。
 - 販売用220問が参照する78件のLearn URLは2026-12-03にHTTP 200を確認（[到達性記録](audit/source-status-20261203.json)）。これは意味的な正答検証ではない。個別公式解答確認は0件。販売者による原稿・コードの作成経緯と著作権の最終確認は未完了。
 - 296候補の全文をSHA-256で固定し、変更・未監査ID・欠落をCIで検出する。販売用220問と非商用由来293問の本文・選択肢・コード・解説を比較した重複検査では、全体・設問・コードの最大Dice係数0.8以上の組み合わせは0件。題材の重なりはあり、この検査は独立作成や権利許諾を証明しない。[作成経緯の再確認](audit/provenance-review-20261203.md)でも確証は得られず、販売者の確認は引き続き提出前の必須条件。

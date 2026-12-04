@@ -25,7 +25,7 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
 
 `node tests/native.cjs` は220問の内訳、除外ID、出典URL、XcodeターゲットにWebViewやWebアセットが入らないことを検査します。旧Web画面の回帰確認用に `npm run web:fixture` を残していますが、生成物はiOSアプリへ組み込みません。2026-12-04にApp Store配布用IPAまで書き出しましたが、販売権を確認できない問題があるため提出していません。現行220問を独自原稿に差し替え、件数と説明文を更新して再ビルドする必要があります。
 
-本番Archiveは `npm run release:archive` から作成します。`DP700_PRIVATE_BANK_PATH` と `DP700_RELEASE_APPROVAL_PATH` に、この公開リポジトリの外に置いた原稿JSONと問題別承認JSONの絶対パスを渡します。`DP700_ARCHIVE_PATH` と `DEVELOPMENT_TEAM` も必要です。原稿は公開済みID・設問文と重複せず、220問・49テーマである必要があります。全問の本文ハッシュ、独自作成、Microsoft Learnの仕様に照らした正答、確認者・日付を照合してからArchiveを作ります。通常のXcode Releaseビルドにも同じチェックを置いたため、現行のQA問題では本番IDのReleaseビルドは失敗します。QA用Bundle Identifier `com.minetoshi.dp700dojo.qa` のReleaseテストは可能です。現時点で新しい承認済み原稿は0問です。
+本番Archiveは `npm run release:archive` から作成します。`DP700_PRIVATE_BANK_PATH` と `DP700_RELEASE_APPROVAL_PATH` に、この公開リポジトリの外に置いた原稿JSONと問題別承認JSONの絶対パスを渡します。`DP700_ARCHIVE_PATH` と `DEVELOPMENT_TEAM` も必要です。原稿は公開済みID・設問文と重複せず、220問・49テーマである必要があります。全問の本文ハッシュ、独自作成、Microsoft Learnの仕様に照らした正答、確認者・日付を照合してからArchiveを作ります。通常のXcode Releaseビルドにも同じチェックを置いたため、現行のQA問題では本番IDのReleaseビルドは失敗します。QA用Bundle Identifier `com.minetoshi.dp700dojo.qa` のReleaseテストは可能です。新しい独自原稿は非公開リポジトリで作成中です。
 
 候補296問の原稿は `audit/content-lock.json` で固定しています。設問、選択肢、正答、解説、コード、参照URLなどが変わると監査とビルドが失敗します。変更時は対象IDの内容・正答・根拠・作成経緯を再確認し、対象IDのハッシュだけを更新して差分をレビューしてください。`node scripts/overlap-audit.cjs` は販売用と除外済みの問題を照合します。検査結果は [audit/overlap-report.json](audit/overlap-report.json) に残りますが、独立作成の証明にはなりません。
 
