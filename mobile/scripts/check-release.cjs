@@ -34,9 +34,13 @@ function validateRelease(sourcePath, approvalPath, outputPath = bundledPath) {
   }
   const core = bank.questions.filter(q => q.bank === 'core');
   const domains = new Set(['分析ソリューションの実装と管理', 'データの取り込みと変換', '分析ソリューションの監視と最適化']);
-  if (core.length < 45 || core.filter(q => q.type === 'code').length < 20 ||
+  const bankCounts = Object.fromEntries(['core', 'basic', 'intermediate', 'advanced', 'bridge']
+    .map(name => [name, bank.questions.filter(q => q.bank === name).length]));
+  if (JSON.stringify(bankCounts) !== JSON.stringify({ core: 142, basic: 15, intermediate: 15, advanced: 30, bridge: 18 }) ||
+      core.filter(q => q.type === 'code').length < 20 ||
+      !['multi', 'order'].every(type => bank.questions.some(q => q.type === type)) ||
       !Object.keys(bank.objectiveLabels).every(id => core.some(q => q.objectiveId === id))) {
-    throw new Error('Release bank does not support the 45-question exam, 20 code questions and 49 themes');
+    throw new Error('Release bank does not support the advertised stage modes, 45-question exam, code questions and 49 themes');
   }
 
   const published = Object.values(load()).filter(Array.isArray).flat();
