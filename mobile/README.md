@@ -1,6 +1,6 @@
 # DP-700 問題道場 iPhone版
 
-販売用アプリはSwiftUIで実装しています。問題・採点・復習・進捗・履歴管理はiOS上で動き、Capacitor、WebView、HTML/JavaScriptをアプリに同梱しません。販売対象は演習220問（基本142問、段階演習78問）です。購入時の買い切りを想定し、広告、アプリ内課金、サブスクリプション、アカウント、分析SDK、通知権限はありません。
+販売用アプリはSwiftUIで実装しています。問題・採点・復習・進捗・履歴管理はiOS上で動き、Capacitor、WebView、HTML/JavaScriptをアプリに同梱しません。現行ビルドには演習220問（基本142問、段階演習78問）が入っていますが、販売権を確認できない問題のIDが特定できないため、このビルドは提出しません。購入時の買い切りを想定し、広告、アプリ内課金、サブスクリプション、アカウント、分析SDK、通知権限はありません。
 
 「今日」では期限復習、保存した問題、直近の間違い、未着手の順に演習を案内します。回答後には任意の問題を保存でき、後からまとめて復習できます。49テーマの学習状況画面は、基本問題のうち98問を分類して表示します。設計と販売前の条件は [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md) を参照してください。
 
@@ -23,7 +23,9 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
   DEVELOPMENT_TEAM=<チームID> DP700_APP_BUNDLE_ID=com.minetoshi.dp700dojo.qa test
 ```
 
-`node tests/native.cjs` は220問の内訳、除外ID、出典URL、XcodeターゲットにWebViewやWebアセットが入らないことを検査します。旧Web画面の回帰確認用に `npm run web:fixture` を残していますが、生成物はiOSアプリへ組み込みません。
+`node tests/native.cjs` は220問の内訳、除外ID、出典URL、XcodeターゲットにWebViewやWebアセットが入らないことを検査します。旧Web画面の回帰確認用に `npm run web:fixture` を残していますが、生成物はiOSアプリへ組み込みません。2026-12-04にApp Store配布用IPAまで書き出しましたが、販売権を確認できない問題があるため提出していません。現行220問を独自原稿に差し替え、件数と説明文を更新して再ビルドする必要があります。
+
+本番Archiveの前に `npm run release:check` を実行します。これは各収録問題の内容ハッシュ、独自作成、正答照合の記録を `audit/release-approval.json` と突き合わせます。現在の承認は0件で意図どおり失敗します。テスト用ビルドの `npm run build` とは別の公開前ゲートです。
 
 候補296問の原稿は `audit/content-lock.json` で固定しています。設問、選択肢、正答、解説、コード、参照URLなどが変わると監査とビルドが失敗します。変更時は対象IDの内容・正答・根拠・作成経緯を再確認し、対象IDのハッシュだけを更新して差分をレビューしてください。`node scripts/overlap-audit.cjs` は販売用と除外済みの問題を照合します。検査結果は [audit/overlap-report.json](audit/overlap-report.json) に残りますが、独立作成の証明にはなりません。
 

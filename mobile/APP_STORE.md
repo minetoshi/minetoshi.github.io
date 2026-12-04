@@ -33,8 +33,10 @@
 - 296候補の全文をSHA-256で固定し、変更・未監査ID・欠落をCIで検出する。販売用220問と非商用由来293問の本文・選択肢・コード・解説を比較した重複検査では、全体・設問・コードの最大Dice係数0.8以上の組み合わせは0件。題材の重なりはあり、この検査は独立作成や権利許諾を証明しない。[作成経緯の再確認](audit/provenance-review-20261203.md)でも確証は得られず、販売者の確認は引き続き提出前の必須条件。
 - Xcode 26.4でシミュレーター向けDebugビルド、Swift単体9件、XCUITest 5件が成功。iPhone 17実機ではQA用の署名付きDebugビルド・インストール・起動、Swift単体9件、XCUITest 5件、通信遮断下の演習、履歴JSONのファイル保存・読み込み・復元、Microsoft LearnリンクからSafariを開く操作が成功し、実機画像7枚を取得した。Web版からの移行案内・リンクを削除した後も設定画面の履歴操作を再確認した。旧版のシミュレーターを複製し、履歴・試験日・バックアップの自動移行を確認。旧版自動移行の実機確認は未実施。2026-12-03に通常のReleaseビルドのシミュレーター表示と、テスト用設定を有効にしたReleaseのXCUITest 8件を確認。最新ソースの本番ID Release Archiveは開発用証明書で署名できたが、App Store用IPAの書き出しはAppleの `PLA Update available` と配布用プロファイル未取得で停止。TestFlightは未実施。
 - 2026-12-04、iPhone 17実機でQA用Release構成（テスト時のみ `ENABLE_TESTABILITY=YES`）のSwift単体9件・XCUITest 8件が全件通過。コード問題の次問、複数選択、最終スコア、保存復習、履歴JSONの共有・読み込み画面、Microsoft LearnからSafariへの遷移を確認。通常のRelease設定でも署名付きビルド・インストール・起動が成功。実機画像7枚を取得した。過去のDebug実機テストでは通信遮断下の演習と履歴JSONの保存・読み込み・復元が成功。旧版のシミュレーターを複製し、履歴・試験日・バックアップの自動移行を確認したが、旧版自動移行の実機確認は未実施。
-- Xcodeの証明書画面は2026-12-04にも `Unable to process request - PLA Update available` を表示。配布証明書・App Store用IPA・TestFlight・最終審査提出は未実施。所有者によるApple Developer Program License Agreement更新への同意後、配布署名を再試行する。
-- 有料アプリ契約、税務・銀行、価格、署名の本人操作、審査への最終提出はApple Developerアカウント保有者が行う。
+- 2026-12-04にApple Developer Program License Agreementへの同意日をアカウント画面で確認。Apple Distribution証明書とApp Store用プロファイルを作成し、本番Bundle Identifier `com.minetoshi.dp700dojo`、バージョン1.0 (1) のIPAを書き出した。IPA内は220問（ID重複なし）で、Webアセットは含まない。SHA-256は `76d19932bcae408798b354b51ca1ea462985a2104efa48dcba7dcc8fbba3e509`。このIPAは権利未確認の問題を含むため、提出しない。TestFlight・最終審査提出は未実施。
+- App Store Connectで更新版の有料アプリ契約、税務フォーム、銀行口座がいずれも有効と確認。Apple ID `6842979712`、SKU `dp700-dojo-ios-2026` の非公開アプリ登録を作成した。名前・サブタイトル・教育カテゴリ・年齢制限4+、バージョン1.0のサポートURL・キーワード・著作権表示・アカウント不要・審査後の手動リリースを保存。プライバシーURLと「データの収集なし」は下書き保存済みで、公開確認の法的同意が必要な最終操作は未実施。価格・ビルドアップロード・TestFlight・審査提出も未実施。
+- 販売者から220問のうち販売権を確認できない問題があるが、該当IDは分からないとの回答を受けた。現行220問すべてを販売用として扱わず、独自原稿への差し替えと全件の正答・根拠・権利確認が公開前の必須条件。現行IPAをアップロードしない。
+- 新しい問題ごとに `audit/release-approval.json` へ本文ハッシュ、独自作成の根拠、Microsoft Learnとの正答照合結果、確認者、日付を記録し、`npm run release:check` が通過してから本番Archiveを作り直す。現行220問の承認は0件で、この検査は失敗する。記録の自己申告だけで権利を証明できるわけではない。
 
 ## Web版の扱い
 
