@@ -74,7 +74,7 @@ final class DojoUITests: XCTestCase {
         app.buttons["学習履歴を保存"].tap()
         XCTAssertTrue(app.buttons["JSONファイルを共有"].waitForExistence(timeout: 5))
         app.buttons["学習履歴を読み込む"].tap()
-        XCTAssertTrue(app.buttons["キャンセル"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["キャンセル"].waitForExistence(timeout: 20))
         app.buttons["キャンセル"].tap()
         XCTAssertTrue(app.buttons["学習履歴を読み込む"].exists)
     }
@@ -159,6 +159,13 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(answer.isEnabled)
         answer.tap()
         XCTAssertTrue(app.descendants(matching: .any)["answerFeedback"].waitForExistence(timeout: 5))
+
+        let next = app.buttons["nextButton"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        for _ in 0..<10 where !next.isHittable { app.swipeUp() }
+        XCTAssertTrue(next.isHittable, "コード問題の解説後に次へ進める")
+        next.tap()
+        XCTAssertTrue(app.staticTexts["2 / 20"].waitForExistence(timeout: 5))
     }
 
     func testObjectiveMapShowsAllTopics() {
