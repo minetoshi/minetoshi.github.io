@@ -41,4 +41,4 @@ Web版589問と公開URLは、ネイティブ版の実機確認・App Store公�
 
 ## 公開前ゲート
 
-候補296問から `C-SQL-09` と定型・重複の75問を除いた220問は、**QA用のみ**です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。iPhone 17実機でQAアプリのRelease構成を署名・起動し、単体9件・UI8件が通過しました。通常Release設定の実機インストール・起動も成功し、実機画像7枚を撮影しました。以前のDebug実機テストでは通信遮断下の演習、履歴JSON保存・読み込み・復元も確認済みです。旧版の実機移行は未確認です。Appleの有料アプリ契約と配布署名は完了しました。新原稿220問の実機スクリーンショット7枚は撮影済みです。App Store配布用IPAの書き出し、TestFlight、価格・プライバシーの最終宣言、審査提出が残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
+候補296問から `C-SQL-09` と定型・重複の75問を除いた220問は、**QA用のみ**です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。新規原稿220問のQA用Release構成では、iPhone 17実機の単体9件・UI9件を再実行し、撮影テストの修正後に全件通過を確認しました。実機画像7枚を撮影済みです。新原稿版の通信遮断下の演習、履歴JSONの実ファイル保存・復元、旧版の実機移行、TestFlightは未実施です。Appleの有料アプリ契約と配布署名は完了し、新規原稿220問のApp Store配布用IPAを書き出しました。アップロード、価格・プライバシーの最終宣言、審査提出が残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
