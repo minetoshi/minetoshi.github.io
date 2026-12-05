@@ -3,10 +3,11 @@
 ## 現在の販売候補
 
 - 新しく作成した220問（`N-0001`〜`N-0220`）と49テーマを非公開の原稿リポジトリで管理する。旧公開原稿の220問は販売権を確認できないIDが特定できないため、全件を販売候補から除外した。新原稿と問別承認台帳のハッシュ一致、出典URL、構成を公開側のリリースゲートで検査する。
-- 2026-12-05に新原稿のRelease ArchiveとApp Store Connect向けの配布署名済みIPAを書き出した。IPA内の`questions.json`は非公開の`bank.json`とSHA-256が一致し、`940bc69cc2ffa11cf0667e8eb05287d2e477050e280bf4085e19e55723111271`。`N-0001`〜`N-0220`の220問、Bundle ID `com.minetoshi.dp700dojo`、1.0 (1)、arm64、SwiftUIのみで、HTML・JavaScriptは含まない。旧原稿のIPA（SHA-256 `76d19932…`）は提出しない。App Store Connectへのアップロード、TestFlight、審査提出は未完了。
+- 2026-12-05に新原稿のRelease ArchiveとApp Store Connect向けの配布署名済みIPAを書き出し、Appleのアップロード結果で`Upload succeeded`を確認した。IPA内の`questions.json`は非公開の`bank.json`とSHA-256が一致し、`940bc69cc2ffa11cf0667e8eb05287d2e477050e280bf4085e19e55723111271`。`N-0001`〜`N-0220`の220問、Bundle ID `com.minetoshi.dp700dojo`、1.0 (1)、arm64、SwiftUIのみで、HTML・JavaScriptは含まない。旧原稿のIPA（SHA-256 `76d19932…`）は提出しない。App Store Connectでビルド1.0 (1)が選択候補に表示されたが、審査バージョンへの紐付け保存・TestFlight・審査提出は未完了。
 - 2026-12-05に新原稿版のiPhone 17実機（iOS 27.2.1）でQA用UIテストの撮影ケースが通過し、ホーム・演習・コード問題・回答後の正誤表示と解説・進捗・結果の7枚を非公開原稿リポジトリに保存した。1206×2622ピクセルで、端末由来の「ChatGPTへ戻る」表示は写っていない。これはQA用Debug版の画面であり、提出前に最終IPAの画面との一致を確認する。
 - 新原稿の技術監査はMicrosoft Learnの製品仕様との照合であり、Microsoftによる個別設問の公式解答ではない。類似度検査と原稿作成記録は第三者権利の網羅的な証明ではない。新原稿の監査範囲は非公開リポジトリの`AUDIT.md`と`approvals.json`を参照する。
-- 有料アプリ契約、税務フォーム、銀行口座が有効なため、販売方式は買い切りのまま進める。広告・AdMob・課金SDKは入れない。価格設定とプライバシーの最終法的宣言は販売者の操作が必要。
+- 有料アプリ契約、税務フォーム、銀行口座が有効なため、販売方式は買い切りのまま進める。広告・AdMob・課金SDKは入れない。販売者は日本での初期価格を480円と指定し、App Privacyの「データ収集なし」を公開する法的宣言を承認した。App Store Connectへの反映はログイン期限切れのため未完了。
+- 公開リポジトリのPR [#50](https://github.com/minetoshi/minetoshi.github.io/pull/50)はmainへマージ済みで、`quality`と`ios-native`の両CIが成功した。App Store ConnectにはiPhone 17実機から撮影した7枚を登録し、配信国を日本のみに設定した。Mac向け自動配信は解除した。審査連絡先・自動公開の設定、ビルド選択、価格、プライバシー申告は再ログイン後に保存結果を確認する。
 
 以下の旧原稿に関する検証記録は履歴として残す。旧原稿のIPAと実機画像は提出素材に使用しない。
 
