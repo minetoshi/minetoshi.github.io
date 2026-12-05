@@ -1,4 +1,13 @@
-# 検証記録（2026-12-04）
+# 検証記録（2026-12-05）
+
+## 2026-12-05 新規220問版
+
+- 非公開原稿`N-0001`〜`N-0220`と承認台帳をリリースゲートに通し、Release Archiveを作成した。Archive内の原稿SHA-256は非公開ソースと一致（`940bc69cc2ffa11cf0667e8eb05287d2e477050e280bf4085e19e55723111271`）。WebView、HTML、JavaScriptは同梱していない。旧原稿のIPAは提出しない。
+- iPhone 17 Pro Simulator（iOS 26.4）で新原稿の18件のSwift単体・XCUITestを複数回に分けて全件通過。Computer Useで通常Release版を起動し、ホームの220問表示、コード問題の選択・採点、誤答の赤と正答の緑、解説を目視確認。初回の全件実行ではテスト用データの期待値とスクロール位置を修正したため、初回結果は失敗を含む。
+- iPhone 17実機（iOS 27.2.1）で新原稿のQA用Debug構成を実行し、初回18件中17件通過。失敗した保存ボタン確認テストをスクロール・待機に修正し、同じ実機で対象1件を再実行して通過。正答・誤答、複数選択、コード、復習、結果、履歴共有・読み込み画面、外部資料への遷移を含む。新原稿版の通信遮断下の演習、履歴JSONの実ファイル保存・復元、旧版からの実機移行、TestFlightは未実施。
+- 公開CIの旧QAデータでも`native.cjs`、`release-gate.cjs`、Web版589問の構造検査が通過し、iPhone 17 Pro SimulatorでSwift単体9件とXCUITest9件の全18件が通過。結果は`~/Library/Developer/Xcode/DerivedData/App-fhhpqwblkhsafhcfgapwyuobjxvs/Logs/Test/Test-App-2026.12.05_12-31-26-+0900.xcresult`。旧QAデータの権利問題を回避するため、このデータで作ったバイナリは提出しない。
+
+以下は以前の公開原稿版を含む履歴記録であり、新原稿版の確認結果と混同しない。
 
 ## 2026-12-04 iPhone 17実機のRelease構成
 

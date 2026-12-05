@@ -35,11 +35,17 @@ final class DojoUITests: XCTestCase {
         capture("05-objective-map")
         app.buttons["objective-O04"].tap()
         for _ in 0..<2 {
-            let answers = app.staticTexts["O04-B"].exists
-                ? ["低頻度の開発・テストにはStarter Pool", "起動待ちを抑えたい常時運用にはCustom Pool"]
-                : ["Apache Airflow jobのDAG"]
-            for prefix in answers {
-                let choice = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", prefix)).firstMatch
+            let prefixes: [String]
+            if app.staticTexts["O04-B"].exists {
+                prefixes = ["低頻度の開発・テストにはStarter Pool", "起動待ちを抑えたい常時運用にはCustom Pool"]
+            } else if app.staticTexts["O04-A"].exists {
+                prefixes = ["Apache Airflow jobのDAG"]
+            } else {
+                prefixes = [app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "常時稼働する実行環境")).firstMatch.exists
+                    ? "Custom poolを作成" : "Starter Pool"]
+            }
+            for prefix in prefixes {
+                let choice = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", prefix)).firstMatch
                 for _ in 0..<5 where !choice.isHittable { app.swipeUp() }
                 XCTAssertTrue(choice.isHittable)
                 choice.tap()
@@ -54,7 +60,6 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["演習結果"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["100%"].exists)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "単一選択")).firstMatch.exists)
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "複数選択")).firstMatch.exists)
         capture("06-result")
     }
 
@@ -128,8 +133,11 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(app.buttons["nextButton"].exists)
         let save = app.buttons["saveQuestionButton"]
         XCTAssertTrue(save.exists)
-        if !app.staticTexts["保存済み・解除する"].exists { save.tap() }
-        XCTAssertTrue(app.staticTexts["保存済み・解除する"].exists)
+        for _ in 0..<8 where !save.isHittable { app.swipeUp() }
+        XCTAssertTrue(save.isHittable)
+        if !save.label.contains("保存済み・解除する") { save.tap() }
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "保存済み・解除する"))
+            .firstMatch.waitForExistence(timeout: 5))
 
         app.buttons["終了"].tap()
         app.buttons["演習を終了"].tap()
@@ -189,11 +197,13 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(theme.waitForExistence(timeout: 5))
         theme.tap()
 
-        let required = app.staticTexts["O04-B"].exists ? 2 : 1
-        for index in 0..<required {
-            let choice = app.buttons["choice-\(index)"]
-            XCTAssertTrue(choice.waitForExistence(timeout: 5))
-            choice.tap()
+        let choice = app.buttons["choice-0"]
+        XCTAssertTrue(choice.waitForExistence(timeout: 5))
+        choice.tap()
+        if app.staticTexts["複数選択"].exists {
+            let second = app.buttons["choice-1"]
+            for _ in 0..<5 where !second.isHittable { app.swipeUp() }
+            second.tap()
         }
         let answer = app.buttons["answerButton"]
         for _ in 0..<5 where !answer.isHittable { app.swipeUp() }
@@ -218,7 +228,6 @@ final class DojoUITests: XCTestCase {
         app.buttons["objective-O04"].tap()
 
         for _ in 0..<2 {
-            let isMulti = app.staticTexts["O04-B"].exists
             let answer = app.buttons["answerButton"]
             XCTAssertTrue(answer.waitForExistence(timeout: 5))
             XCTAssertFalse(answer.isEnabled, "回答前は送信できない")
@@ -226,7 +235,7 @@ final class DojoUITests: XCTestCase {
             for _ in 0..<5 where !first.isHittable { app.swipeUp() }
             XCTAssertTrue(first.isHittable)
             first.tap()
-            if isMulti {
+            if app.staticTexts["複数選択"].exists {
                 XCTAssertFalse(answer.isEnabled, "複数選択の途中では送信できない")
                 let second = app.buttons["choice-1"]
                 for _ in 0..<5 where !second.isHittable { app.swipeUp() }
@@ -249,5 +258,51 @@ final class DojoUITests: XCTestCase {
         XCTAssertTrue(home.isHittable)
         home.tap()
         XCTAssertTrue(app.tabBars.buttons["今日"].waitForExistence(timeout: 5))
+    }
+
+    func testMultiChoiceRequiresTwoSelections() {
+        let app = XCUIApplication()
+        app.launch()
+        app.tabBars.buttons["進捗"].tap()
+        app.buttons["objectiveMapProgressLink"].tap()
+        app.buttons["objective-O04"].tap()
+        let isPublishedFixture = app.staticTexts["O04-A"].exists || app.staticTexts["O04-B"].exists
+        if !isPublishedFixture {
+            app.buttons["終了"].tap()
+            app.buttons["演習を終了"].tap()
+            app.tabBars.buttons["進捗"].tap()
+            let mapLink = app.buttons["objectiveMapProgressLink"]
+            if mapLink.exists { mapLink.tap() }
+            let theme = app.buttons["objective-O22"]
+            for _ in 0..<20 where !theme.isHittable { app.swipeUp() }
+            XCTAssertTrue(theme.isHittable)
+            theme.tap()
+        }
+
+        var sawMulti = false
+        for _ in 0..<2 {
+            let answer = app.buttons["answerButton"]
+            XCTAssertTrue(answer.waitForExistence(timeout: 5))
+            XCTAssertFalse(answer.isEnabled)
+            let first = app.buttons["choice-0"]
+            for _ in 0..<5 where !first.isHittable { app.swipeUp() }
+            first.tap()
+            if app.staticTexts["複数選択"].exists {
+                sawMulti = true
+                XCTAssertFalse(answer.isEnabled, "複数選択は必要数を選ぶまで送信できない")
+                let second = app.buttons["choice-1"]
+                for _ in 0..<5 where !second.isHittable { app.swipeUp() }
+                second.tap()
+            }
+            for _ in 0..<5 where !answer.isHittable { app.swipeUp() }
+            XCTAssertTrue(answer.isEnabled)
+            answer.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["answerFeedback"].waitForExistence(timeout: 5))
+            let next = app.buttons["nextButton"]
+            for _ in 0..<8 where !next.isHittable { app.swipeUp() }
+            next.tap()
+        }
+        XCTAssertTrue(sawMulti)
+        XCTAssertTrue(app.staticTexts["演習結果"].waitForExistence(timeout: 5))
     }
 }
