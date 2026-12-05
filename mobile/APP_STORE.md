@@ -5,7 +5,7 @@
 - 名称：DP-700 問題道場
 - サブタイトル案：Fabricデータエンジニア演習
 - 販売方式：アプリ購入時の買い切り。広告、サブスクリプション、アプリ内課金なし。価格はApp Store Connectで販売者が設定する。
-- 説明文案：Microsoft Fabricのデータエンジニアリングを学ぶ日本語iPhoneアプリ。演習220問を端末に収録し、通信なしでも解けます。任意の試験日から1日あたりの未着手問題数を示し、期限復習・保存した問題・間違い・未着手の順に今日の演習を案内します。基本問題のうち98問を49テーマに分類し、テーマごとの経験数と正答率から次の演習を選べます。初級から最上級、分野別、45問模試、コード問題に対応。回答後に正誤と解説を表示し、必要に応じてMicrosoft Learnで仕様を確認できます。履歴と試験日は端末内に保存し、JSONで持ち出せます。学習目標は合格を保証しません。本アプリはMicrosoftの公式アプリではなく、実試験問題や公式Practice Assessmentの解答は収録しません。
+- 説明文案（新しい原稿の件数確定後に更新）：Microsoft Fabricのデータエンジニアリングを学ぶ日本語iPhoneアプリ。演習を端末に収録し、通信なしでも解けます。任意の試験日から1日あたりの未着手問題数を示し、期限復習・保存した問題・間違い・未着手の順に今日の演習を案内します。初級から最上級、分野別、模試、コード問題に対応。回答後に正誤と解説を表示し、必要に応じてMicrosoft Learnで仕様を確認できます。履歴と試験日は端末内に保存し、JSONで持ち出せます。学習目標は合格を保証しません。本アプリはMicrosoftの公式アプリではなく、実試験問題や公式Practice Assessmentの解答は収録しません。
 - キーワード案：DP-700,Fabric,データエンジニア,資格,演習,学習
 - サポートURL：https://minetoshi.github.io/dp700/mobile-support.html
 - プライバシーURL：https://minetoshi.github.io/dp700/mobile-privacy.html
@@ -27,7 +27,7 @@
 
 ## 実施済みと残るゲート
 
-- SwiftUI版に220問を収録。XcodeターゲットにCapacitor、WebView、HTML/JavaScript、Webアセットは含めない。無料Web版589問は現時点で公開を維持する。購入者向けの設計は [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md) を参照。
+- SwiftUIのQA版に旧220問を収録。販売用には独自原稿へ全件差し替える。XcodeターゲットにCapacitor、WebView、HTML/JavaScript、Webアセットは含めない。無料Web版589問は現時点で公開を維持する。購入者向けの設計は [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md) を参照。
 - 候補296問をID別台帳化し、販売対象220問、除外76問。`C-SQL-09` はUNMASK構文の確証不足で保留。49件のケース問題と26件の設計問題は、設問Aと選択肢・正答が同一で有意な違いがなかったため除外。全IDと理由は [commercial-exclusions.json](commercial-exclusions.json) を参照。
 - 販売用220問が参照する78件のLearn URLは2026-12-03にHTTP 200を確認（[到達性記録](audit/source-status-20261203.json)）。これは意味的な正答検証ではない。個別公式解答確認は0件。販売者による原稿・コードの作成経緯と著作権の最終確認は未完了。
 - 296候補の全文をSHA-256で固定し、変更・未監査ID・欠落をCIで検出する。販売用220問と非商用由来293問の本文・選択肢・コード・解説を比較した重複検査では、全体・設問・コードの最大Dice係数0.8以上の組み合わせは0件。題材の重なりはあり、この検査は独立作成や権利許諾を証明しない。[作成経緯の再確認](audit/provenance-review-20261203.md)でも確証は得られず、販売者の確認は引き続き提出前の必須条件。
@@ -36,7 +36,8 @@
 - 2026-12-04にApple Developer Program License Agreementへの同意日をアカウント画面で確認。Apple Distribution証明書とApp Store用プロファイルを作成し、本番Bundle Identifier `com.minetoshi.dp700dojo`、バージョン1.0 (1) のIPAを書き出した。IPA内は220問（ID重複なし）で、Webアセットは含まない。SHA-256は `76d19932bcae408798b354b51ca1ea462985a2104efa48dcba7dcc8fbba3e509`。このIPAは権利未確認の問題を含むため、提出しない。TestFlight・最終審査提出は未実施。
 - App Store Connectで更新版の有料アプリ契約、税務フォーム、銀行口座がいずれも有効と確認。Apple ID `6842979712`、SKU `dp700-dojo-ios-2026` の非公開アプリ登録を作成した。名前・サブタイトル・教育カテゴリ・年齢制限4+、バージョン1.0のサポートURL・キーワード・著作権表示・アカウント不要・審査後の手動リリースを保存。プライバシーURLと「データの収集なし」は下書き保存済みで、公開確認の法的同意が必要な最終操作は未実施。価格・ビルドアップロード・TestFlight・審査提出も未実施。
 - 販売者から220問のうち販売権を確認できない問題があるが、該当IDは分からないとの回答を受けた。現行220問すべてを販売用として扱わず、独自原稿への差し替えと全件の正答・根拠・権利確認が公開前の必須条件。現行IPAをアップロードしない。
-- 新しい問題ごとに `audit/release-approval.json` へ本文ハッシュ、独自作成の根拠、Microsoft Learnとの正答照合結果、確認者、日付を記録し、`npm run release:check` が通過してから本番Archiveを作り直す。現行220問の承認は0件で、この検査は失敗する。記録の自己申告だけで権利を証明できるわけではない。
+- 新しい問題ごとに非公開側の `approvals.json` へ本文ハッシュ、独自作成の根拠、Microsoft Learnとの正答照合結果、確認者、日付を記録し、`npm run release:check` が通過してから本番Archiveを作り直す。現行220問の承認は0件で、この検査は失敗する。記録の自己申告だけで権利を証明できるわけではない。
+- 2026-12-05から新しい原稿と承認台帳は非公開の [dp700-dojo-commercial-content](https://github.com/minetoshi/dp700-dojo-commercial-content) で管理する。独自原稿は作成中で、販売に必要な220問は未完成。本番Archiveのスクリプトは外部原稿と承認台帳を要求し、公開済みのID・設問文を拒否する。生成される `questions.json` はGit管理外。Xcodeの本番ID Releaseビルドにも同じ検査を加えた。現行のQA用220問で作ったIPAは提出不可であり、次の本番Archiveは独自原稿の完成後に作る。
 
 ## Web版の扱い
 

@@ -1,3 +1,4 @@
 node_modules/
 browser-screenshots/
 browser-results.json
+/mobile/ios/App/App/Resources/questions.json

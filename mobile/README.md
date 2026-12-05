@@ -6,7 +6,7 @@
 
 ## ビルドとテスト
 
-Node.js 22以上とXcode 26以上を使用します。問題JSONは公開Web版のデータから販売対象だけを選び、監査除外IDを適用して生成します。XcodeGenがある場合は `npm run ios:project` でプロジェクトを再生成できます。生成済みの `.xcodeproj` もコミットしています。
+Node.js 22以上とXcode 26以上を使用します。通常の `npm run build` は公開Web版の問題から**QA専用**のJSONを生成します。生成物 `ios/App/App/Resources/questions.json` はGit管理から外してあり、公開リポジトリに新しい販売専用原稿を追加しません。XcodeGenがある場合は `npm run ios:project` でプロジェクトを再生成できます。生成済みの `.xcodeproj` もコミットしています。
 
 ```sh
 cd mobile
@@ -25,7 +25,7 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
 
 `node tests/native.cjs` は220問の内訳、除外ID、出典URL、XcodeターゲットにWebViewやWebアセットが入らないことを検査します。旧Web画面の回帰確認用に `npm run web:fixture` を残していますが、生成物はiOSアプリへ組み込みません。2026-12-04にApp Store配布用IPAまで書き出しましたが、販売権を確認できない問題があるため提出していません。現行220問を独自原稿に差し替え、件数と説明文を更新して再ビルドする必要があります。
 
-本番Archiveの前に `npm run release:check` を実行します。これは各収録問題の内容ハッシュ、独自作成、正答照合の記録を `audit/release-approval.json` と突き合わせます。現在の承認は0件で意図どおり失敗します。テスト用ビルドの `npm run build` とは別の公開前ゲートです。
+本番Archiveは `npm run release:archive` から作成します。`DP700_PRIVATE_BANK_PATH` と `DP700_RELEASE_APPROVAL_PATH` に、この公開リポジトリの外に置いた原稿JSONと問題別承認JSONの絶対パスを渡します。`DP700_ARCHIVE_PATH` と `DEVELOPMENT_TEAM` も必要です。原稿は公開済みID・設問文と重複せず、220問・49テーマである必要があります。全問の本文ハッシュ、独自作成、Microsoft Learnの仕様に照らした正答、確認者・日付を照合してからArchiveを作ります。通常のXcode Releaseビルドにも同じチェックを置いたため、現行のQA問題では本番IDのReleaseビルドは失敗します。QA用Bundle Identifier `com.minetoshi.dp700dojo.qa` のReleaseテストは可能です。新しい独自原稿は非公開リポジトリで作成中です。
 
 候補296問の原稿は `audit/content-lock.json` で固定しています。設問、選択肢、正答、解説、コード、参照URLなどが変わると監査とビルドが失敗します。変更時は対象IDの内容・正答・根拠・作成経緯を再確認し、対象IDのハッシュだけを更新して差分をレビューしてください。`node scripts/overlap-audit.cjs` は販売用と除外済みの問題を照合します。検査結果は [audit/overlap-report.json](audit/overlap-report.json) に残りますが、独立作成の証明にはなりません。
 
@@ -41,4 +41,4 @@ Web版589問と公開URLは、ネイティブ版の実機確認・App Store公�
 
 ## 公開前ゲート
 
-候補296問から `C-SQL-09` と定型・重複の75問を除いた220問です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。iPhone 17実機でQAアプリのRelease構成を署名・起動し、単体9件・UI8件が通過しました。通常Release設定の実機インストール・起動も成功し、実機画像7枚を撮影しました。以前のDebug実機テストでは通信遮断下の演習、履歴JSON保存・読み込み・復元も確認済みです。旧版の実機移行は未確認です。販売者による原稿・コードの権利証跡の最終確認、Appleの契約更新への同意、App Store配布署名、TestFlight、価格・審査提出、端末由来の上部表示がない提出用画像の再撮影が残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
+候補296問から `C-SQL-09` と定型・重複の75問を除いた220問は、**QA用のみ**です。除外IDと理由は [commercial-exclusions.json](commercial-exclusions.json) に記録しています。Microsoft LearnのURL到達性は正答や著作権の保証ではありません。iPhone 17実機でQAアプリのRelease構成を署名・起動し、単体9件・UI8件が通過しました。通常Release設定の実機インストール・起動も成功し、実機画像7枚を撮影しました。以前のDebug実機テストでは通信遮断下の演習、履歴JSON保存・読み込み・復元も確認済みです。旧版の実機移行は未確認です。Appleの有料アプリ契約と配布署名は完了しました。独自原稿220問の作成・全件確認、TestFlight、価格・審査提出、端末由来の上部表示がない提出用画像の再撮影が残っています。詳細は [TEST_REPORT.md](TEST_REPORT.md) と [APP_STORE.md](APP_STORE.md)。
