@@ -135,7 +135,8 @@ import XCTest
         XCTAssertEqual(objectives.count, 49)
         XCTAssertEqual(Set(objectives.map(\.id)), Set(store.bank.objectiveLabels.keys))
         XCTAssertTrue(objectives.allSatisfy { $0.total > 0 && store.domains.contains($0.domain) })
-        XCTAssertEqual(objectives.reduce(0) { $0 + $1.total }, 98)
+        let isPrivateBank = store.all.contains { $0.id.hasPrefix("N-") }
+        XCTAssertEqual(objectives.reduce(0) { $0 + $1.total }, isPrivateBank ? 142 : 98)
     }
 
     func testMultiChoiceRequiresExactCountAndDoesNotDoubleRecord() throws {
@@ -175,7 +176,7 @@ import XCTest
         store.start("objective", filter: "O04")
         XCTAssertNotEqual(store.session?.current.id, firstID)
 
-        let question = try XCTUnwrap(store.all.first { $0.id == "O04-A" })
+        let question = try XCTUnwrap(store.all.first { $0.objectiveId == "O04" && $0.options.count > 1 })
         store.quit()
         store.start("test", explicitIDs: [question.id])
         let firstOrder = try XCTUnwrap(store.session?.order)
