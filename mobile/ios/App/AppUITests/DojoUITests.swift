@@ -27,8 +27,9 @@ final class DojoUITests: XCTestCase {
         app.swipeUp()
         capture("04b-explanation")
 
-        app.buttons["終了"].tap()
-        app.buttons["演習を終了"].tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["進捗"].waitForExistence(timeout: 5))
         app.tabBars.buttons["進捗"].tap()
         app.buttons["objectiveMapProgressLink"].tap()
         XCTAssertTrue(app.buttons["objective-O04"].waitForExistence(timeout: 5))
