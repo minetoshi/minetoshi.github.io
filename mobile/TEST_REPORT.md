@@ -6,6 +6,7 @@
 - iPhone 17 Pro Simulator（iOS 26.4）で新原稿のSwift単体9件・XCUITest9件、全18件を一回の実行で通過。結果は`~/Library/Developer/Xcode/DerivedData/App-fhhpqwblkhsafhcfgapwyuobjxvs/Logs/Test/Test-App-2026.12.05_12-34-42-+0900.xcresult`。Computer Useで通常Release版を起動し、ホームの220問表示、コード問題の選択・採点、誤答の赤と正答の緑、解説を目視確認。初回の全件実行ではテスト用データの期待値とスクロール位置を修正したため、初回結果は失敗を含む。
 - iPhone 17実機（iOS 27.2.1）で新原稿のQA用Debug構成を実行し、初回18件中17件通過。失敗した保存ボタン確認テストをスクロール・待機に修正し、同じ実機で対象1件を再実行して通過。正答・誤答、複数選択、コード、復習、結果、履歴共有・読み込み画面、外部資料への遷移を含む。新原稿版の通信遮断下の演習、履歴JSONの実ファイル保存・復元、旧版からの実機移行、TestFlightは未実施。
 - 2026-12-05に新原稿版のiPhone 17実機（iOS 27.2.1）でスクリーンショット撮影UIテストを再実行し、終了コード0で通過。7枚は非公開原稿リポジトリの`screenshots/iphone17-ios27.2.1-20261205/`に保存。全画像は1206×2622ピクセル。ホーム、演習一覧、コード問題の回答前と誤答後、解説、49テーマ、最終結果を目視確認し、端末由来の「ChatGPTへ戻る」表示がないことを確認した。QA用Debug版での撮影であり、最終IPAとの表示一致は未確認。
+- 同じ新原稿でQA用Release構成（`ENABLE_TESTABILITY=YES`）を実機実行し、18件中17件通過。撮影テストだけが「終了」確認ダイアログを検出できず失敗したが、別のUIテストでは同じ終了操作が通過。撮影専用テストをアプリ再起動による画面移動に変更し、実機で対象1件を再実行して通過した。Release構成の撮影画像には端末のLive Activityが写り込んだため提出素材には使用せず、上記のDebug版7枚を候補とする。
 - 公開CIの旧QAデータでも`native.cjs`、`release-gate.cjs`、Web版589問の構造検査が通過し、iPhone 17 Pro SimulatorでSwift単体9件とXCUITest9件の全18件が通過。結果は`~/Library/Developer/Xcode/DerivedData/App-fhhpqwblkhsafhcfgapwyuobjxvs/Logs/Test/Test-App-2026.12.05_12-31-26-+0900.xcresult`。旧QAデータの権利問題を回避するため、このデータで作ったバイナリは提出しない。
 
 以下は以前の公開原稿版を含む履歴記録であり、新原稿版の確認結果と混同しない。
