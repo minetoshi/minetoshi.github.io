@@ -1,4 +1,4 @@
-const CACHE = 'dp700-offline-20261123-privacy';
+const CACHE = 'dp700-offline-20261209-pa-review';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './mobile-privacy.html',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -7,7 +7,7 @@ const ASSETS = [
   './pa-coach-a.js', './pa-coach-b.js', './pa-coach-c.js', './pa-coach-d.js',
   './pa-explain.js', './pa-20261114-a.js', './pa-20261114-b.js',
   './pa-pdf-20261112-a.js', './pa-pdf-20261112-b.js',
-  './quality-fixes.js', './app.js', './DP700_Visual_Guide_JA.pdf'
+  './quality-fixes.js', './pa-20261114-distractors.js', './app.js', './DP700_Visual_Guide_JA.pdf'
 ];
 
 self.addEventListener('install', event => {

@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: node dp700/tests/validate.cjs
+      - run: node dp700/tests/pa-review.cjs
       - run: node mobile/scripts/audit.cjs
       - run: node mobile/tests/content-integrity.cjs
       - run: node mobile/scripts/overlap-audit.cjs
