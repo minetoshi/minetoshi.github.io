@@ -81,6 +81,23 @@ fieldset{min-width:0;margin:12px 0;border:1px solid #cbd5e1;border-radius:8px} .
 </header>
 
 <div class="grid">
+<section class="card" aria-labelledby="focusHeading" style="border-color:#93c5fd">
+  <h2 id="focusHeading">SE経験者向け・Fabric重点演習</h2>
+  <p class="small">一般的なSQL・バッチ処理の基礎を省き、製品固有の機能選択、設定、権限、Delta、Spark・KQL、ストリーミングを優先する既存問題の厳選セットです。判定保留の問題は含めません。</p>
+  <label class="small" for="focusScope">出題元</label>
+  <select id="focusScope" style="margin:4px 0 10px">
+    <option value="all">すべての既存問題バンク（厳選）</option>
+    <option value="paNov14">PA復習（2026/11/14）のみ</option>
+  </select>
+  <label class="small" for="focusTopic">重点テーマ</label>
+  <select id="focusTopic" style="margin:4px 0 8px"><option value="all">重点6分野すべて</option></select>
+  <p class="small" id="focusSummary" aria-live="polite">対象問題を集計中...</p>
+  <div class="modes">
+    <button class="btn primary" id="focusStart20">重点20問</button>
+    <button class="btn secondary" id="focusStartAll">対象全問</button>
+    <button class="btn ghost" id="focusStartWrong" style="grid-column:span 2">重点の間違い復習</button>
+  </div>
+</section>
 <section class="card half">
   <h2>学習状況</h2>
   <div class="kpis">
@@ -230,7 +247,7 @@ fieldset{min-width:0;margin:12px 0;border:1px solid #cbd5e1;border-radius:8px} .
 </section>
 
 <div class="footer">
-DP-700 Dojo v6.5 • <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700" target="_blank" rel="noopener">Microsoft公式 Study Guide</a>
+DP-700 Dojo v6.6 • <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700" target="_blank" rel="noopener">Microsoft公式 Study Guide</a>
 </div>
 </main>
 <script src="./questions.js?v=20261116-quality-final"></script>
@@ -251,7 +268,7 @@ DP-700 Dojo v6.5 • <a href="https://learn.microsoft.com/en-us/credentials/cert
 <script src="./pa-pdf-20261112-b.js?v=20261116-quality-final"></script>
 <script src="./quality-fixes.js?v=20261116-quality-final"></script>
 <script src="./pa-20261114-distractors.js?v=20261209-pa-review"></script>
-<script src="./app.js?v=20261123-mobile"></script>
+<script src="./app.js?v=20261221-fabric-focus"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));

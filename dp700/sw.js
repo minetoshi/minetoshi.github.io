@@ -1,4 +1,4 @@
-const CACHE = 'dp700-offline-20261209-pa-review';
+const CACHE = 'dp700-offline-20261221-fabric-focus';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './mobile-privacy.html',
   './icons/icon-192.png', './icons/icon-512.png',

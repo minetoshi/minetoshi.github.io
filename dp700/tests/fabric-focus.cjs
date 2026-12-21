@@ -1,0 +1,73 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const {load,keys,root}=require('./banks.cjs');
+const bank=load(),all=keys.flatMap(k=>bank[k]),byId=new Map(all.map(q=>[q.id,q]));
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const src=fs.readFileSync(path.join(root,'app.js'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const ui=new Map(),saved=new Map();
+function element(id){
+ if(!ui.has(id))ui.set(id,{value:id==='focusTopic'||id==='focusScope'?'all':'',textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){}},listeners:{},addEventListener(type,fn){this.listeners[type]=fn;}});
+ return ui.get(id);
+}
+const window=bank,document={getElementById:element,querySelectorAll:()=>[]};
+const localStorage={getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)};
+const ctx=vm.createContext({window,document,localStorage,console,Date,Math});
+vm.runInContext(src.replace(/\}\)\(\);\s*$/,'window.test={FOCUS_TOPICS,focusPool,choose,renderFocus,itemStat,updateStat,modeLabel,store,shuffleForSession};})();'),ctx,{filename:'app.js'});
+const t=window.test;
+assert(t);
+const ids=t.FOCUS_TOPICS.flatMap(x=>Array.from(x.ids)),paIds=ids.filter(id=>bank.DP700_PA_20261114.some(q=>q.id===id));
+assert.equal(ids.length,195);
+assert.equal(paIds.length,34);
+assert.equal(ids.length,new Set(ids).size);
+assert.equal(all.length,589);
+for(const id of ids){
+ const q=byId.get(id);
+ assert(q,'Unknown ID '+id);
+ assert(q.reviewStatus!=='review'&&q.scorable!==false,'Held ID '+id);
+}
+for(const id of ['focusHeading','focusScope','focusTopic','focusSummary','focusStart20','focusStartAll','focusStartWrong'])assert(html.includes('id="'+id+'"'));
+assert(html.includes('app.js?v=20261221-fabric-focus'));
+assert(sw.includes('dp700-offline-20261221-fabric-focus'));
+assert.equal(t.FOCUS_TOPICS.length,6);
+const selected=(mode,scope='all',topic='all')=>Array.from(t.choose(mode,topic+'|'+scope),q=>q.id);
+const compare=(a,b)=>assert.deepEqual([...a].sort(),[...b].sort());
+assert.equal(selected('allQuestions').length,589);
+assert.equal(selected('basic15').length,15);
+assert.equal(selected('paNov14').length,50);
+assert.equal(selected('paPdf50').length,50);
+compare(selected('fabricFocusAll'),ids);
+compare(selected('fabricFocusAll','paNov14'),paIds);
+for(const topic of t.FOCUS_TOPICS){
+ compare(selected('fabricFocusAll','all',topic.id),topic.ids);
+ compare(selected('fabricFocusAll','paNov14',topic.id),topic.ids.filter(id=>paIds.includes(id)));
+ element('focusTopic').value=topic.id;
+ t.renderFocus();
+ assert(element('focusSummary').textContent.includes('対象 '+topic.ids.length+'問'));
+}
+for(const id of ['C-SQL-01','MID-1','PA-20261114-11'])assert(!ids.includes(id));
+assert.equal(selected('fabricFocus20').length,20);
+assert.equal(new Set(selected('fabricFocus20')).size,20);
+assert.equal(selected('fabricFocusWrong').length,0);
+element('focusScope').value='paNov14';element('focusTopic').value='all';
+element('focusScope').listeners.change();
+assert(element('focusSummary').textContent.includes('対象 34問'));
+assert.equal(element('focusStartWrong').disabled,true);
+for(const id of paIds)t.updateStat(byId.get(id),true);
+const wrongId=paIds[0];t.updateStat(byId.get(wrongId),false);
+t.updateStat(byId.get('C-SQL-01'),false);
+compare(selected('fabricFocusWrong','paNov14'),[wrongId]);
+compare(selected('fabricFocusWrong'),[wrongId]);
+assert(selected('wrong').includes('C-SQL-01'));
+assert(selected('fabricFocus20').every(id=>!paIds.includes(id)));
+assert.equal(t.store.totalAttempts,36);
+assert.equal(JSON.parse(saved.get('dp700-dojo-v2')).items[wrongId].lastWrong,true);
+t.renderFocus();
+assert(element('focusSummary').textContent.includes('未着手 0問 ・ 要復習 1問'));
+assert.equal(element('focusStartWrong').disabled,false);
+t.updateStat(byId.get(wrongId),true);t.renderFocus();
+assert.equal(element('focusStartWrong').disabled,true);
+const testTopic=t.FOCUS_TOPICS[0];
+const first=t.shuffleForSession(t.choose('fabricFocusAll',testTopic.id+'|all'),'fabricFocusAll',testTopic.id+'|all');
+const second=t.shuffleForSession(t.choose('fabricFocusAll',testTopic.id+'|all'),'fabricFocusAll',testTopic.id+'|all');
+assert.notEqual(first[0].id,second[0].id);
+console.log('Fabric focus: 195 distinct scorable IDs; 34 PA-only questions; six category filters; original modes, unseen-priority, wrong review, shared history, controls and session shuffle OK.');

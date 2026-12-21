@@ -5,6 +5,64 @@ const OBJECTIVE_LABELS=META.mobile?window.DP700_OBJECTIVE_LABELS||{}:{};
 const ALL=[...new Map([...Q,...BASIC,...MID,...ADV,...BRIDGE,...PA_LIVE,...PA_NOV14,...PA_PDF].map(q=>[q.id,q])).values()];
 const ungradedQuestion=q=>q.reviewStatus==="review"||q.scorable===false;
 const provisionalQuestion=q=>String(q.origin||"").startsWith("pa");
+// Curated, stable question IDs. Select by the knowledge required, not by incidental
+// keywords in the question or distractors. Keep the original question and history.
+const FOCUS_TOPICS=[
+ {id:"storage",label:"保存先・参照・複製（Lakehouse / Warehouse / OneLake）",ids:[
+  "BASIC-1","O22-A","O22-B","O24-B","O25-B","MID-3",
+  "PA50-24","PA50-27","PA50-33","C-KQL-07","ORD-09","ORD-10",
+  "PDF-M1-09","PDF-M1-22","PDF-M2-20","PDF-M3-10","PDF-M3-24","PDF-M3-29",
+  "PA-20261114-18","PA-20261114-28","PA-PDF-20261112-44","PALIVE-20261106-25"]},
+ {id:"orchestration",label:"処理機能の選択・設定（Pipeline / Dataflow Gen2 / Notebook / Copy）",ids:[
+  "O16-B","O17-B","O18-B","O23-B","O26-B","PA50-03","PA50-05","PA50-39","ORD-06",
+  "PDF-M1-21","PDF-M1-24","PDF-M1-30","PDF-M2-09","PDF-M2-17","PDF-M2-22","PDF-M2-26","PDF-M3-30",
+  "PA-20261114-02","PA-20261114-04","PA-20261114-05","PA-20261114-14","PA-20261114-35","PA-20261114-36","PA-20261114-37","PA-20261114-42","PA-20261114-49",
+  "PA-PDF-20261112-04","PA-PDF-20261112-21","PA-PDF-20261112-35","PALIVE-20261106-40","PALIVE-20261106-47"]},
+ {id:"security",label:"Fabricの権限・セキュリティ（Workspace / Item / OneLake）",ids:[
+  "O02-B","O03-B","O08-B","O09-B","O10-B","O11-B","O12-B","O13-B",
+  "PA50-07","PA50-10","PA50-12","PA50-13","PA50-14","PA50-16","PA50-17","PA50-19","C-SQL-09",
+  "PDF-M1-03","PDF-M1-15","PDF-M1-19","PDF-M2-08","PDF-M2-13","PDF-M2-18","PDF-M2-25","PDF-M2-28","PDF-M3-04","PDF-M3-16","PDF-M3-17","PDF-M3-25",
+  "PA-20261114-39","PA-20261114-43","PA-20261114-45","PA-20261114-50","PA-PDF-20261112-16","PA-PDF-20261112-22","PALIVE-20261106-33"]},
+ {id:"delta",label:"Delta Lake・テーブル保守（OPTIMIZE / VACUUM / V-Order）",ids:[
+  "O49-B","MID-5","C-PY-06","ADV-8","ADV-23","PA50-50","PDF-M1-23","PDF-M2-14","PDF-M2-21","PDF-M3-11","PDF-M3-18",
+  "PA-20261114-03","PA-20261114-08","PA-20261114-15","PA-PDF-20261112-08","PALIVE-20261106-14"]},
+ {id:"languages",label:"PySpark・KQL・Spark実行環境と性能",ids:[
+  "O01-B","O36-B","O53-B","PA50-02","PA50-04","PA50-15","PA50-26",
+  "C-PY-01","C-PY-02","C-PY-03","C-PY-04","C-PY-05","C-PY-07","C-PY-08",
+  "C-KQL-01","C-KQL-02","C-KQL-03","C-KQL-04","C-KQL-05","C-KQL-06","C-KQL-08","C-KQL-09","C-KQL-10",
+  "MID-12","MID-13","ADV-14","ADV-28","ADV-30","BRIDGE-9",
+  "PDF-M1-02","PDF-M1-05","PDF-M1-07","PDF-M1-10","PDF-M2-10","PDF-M2-11","PDF-M2-16","PDF-M2-19","PDF-M2-29","PDF-M2-30","PDF-M3-02","PDF-M3-07","PDF-M3-15",
+  "PA-20261114-01","PA-20261114-07","PA-20261114-09","PA-20261114-24","PA-20261114-31","PA-20261114-34","PA-20261114-41","PA-20261114-47",
+  "PA-PDF-20261112-11","PA-PDF-20261112-43","PA-PDF-20261112-47","PA-PDF-20261112-48","PALIVE-20261106-49"]},
+ {id:"streaming",label:"Eventstream・Eventhouse・ストリーミング処理",ids:[
+  "O21-B","O31-B","O34-B","O35-B","O37-B","O52-B","C-PY-09","C-PY-10","ADV-25",
+  "PDF-M1-08","PDF-M1-14","PDF-M1-20","PDF-M2-02","PDF-M2-07","PDF-M2-15","PDF-M3-06","PDF-M3-12",
+  "PA50-28","PA50-30","PA50-32","PA50-35","PA50-40","PALIVE-20261106-20","PALIVE-20261106-30",
+  "PA-20261114-16","PA-20261114-17","PA-20261114-19","PA-20261114-20","PA-20261114-23","PA-20261114-25","PA-20261114-26","PA-20261114-30",
+  "PA-PDF-20261112-12","PA-PDF-20261112-37","PA-PDF-20261112-50"]}
+];
+const FOCUS_ID_SET=new Set(FOCUS_TOPICS.flatMap(topic=>topic.ids));
+const PA_NOV14_IDS=new Set(PA_NOV14.map(q=>q.id));
+function focusPool(topicId="all",scope="all"){
+ const ids=topicId==="all"?FOCUS_ID_SET:new Set(FOCUS_TOPICS.find(t=>t.id===topicId)?.ids||[]);
+ return ALL.filter(q=>ids.has(q.id)&&!ungradedQuestion(q)&&(scope==="all"||scope==="paNov14"&&PA_NOV14_IDS.has(q.id)));
+}
+function focusSelection(){return [$("focusTopic").value,$("focusScope").value].join("|");}
+function renderFocus(){
+ if(!$("focusTopic"))return;
+ const topicSelect=$("focusTopic"),scope=$("focusScope").value,selected=topicSelect.value||"all";
+ topicSelect.innerHTML=[{id:"all",label:"重点6分野すべて"},...FOCUS_TOPICS].map(t=>'<option value="'+t.id+'">'+escapeHtml(t.label)+'（'+focusPool(t.id,scope).length+'問）</option>').join("");
+ topicSelect.value=selected;
+ const pool=focusPool(topicSelect.value,scope),unseen=pool.filter(q=>!itemStat(q.id).attempts).length,wrong=pool.filter(q=>itemStat(q.id).lastWrong).length;
+ $("focusSummary").textContent="対象 "+pool.length+"問 ・ 未着手 "+unseen+"問 ・ 要復習 "+wrong+"問";
+ $("focusStart20").textContent="重点"+Math.min(20,pool.length)+"問（未着手優先）";
+ $("focusStartAll").textContent="対象全"+pool.length+"問";
+ $("focusStartWrong").textContent="重点の間違い復習（"+wrong+"問）";
+ $("focusStart20").disabled=!pool.length;
+ $("focusStartAll").disabled=!pool.length;
+ $("focusStartWrong").disabled=!wrong;
+}
+
 const KEY="dp700-dojo-v2";
 const $=id=>document.getElementById(id);
 const els={
@@ -81,6 +139,7 @@ function renderHome(){
   renderMobileCoach(ds,activeStats,due,wrong);
   $("restoreHistoryBtn").hidden=!localStorage.getItem(KEY+"-backup");
  }
+ renderFocus();
  els.home.classList.remove("hidden");els.quiz.classList.add("hidden");els.result.classList.add("hidden");
 }
 function stratified(n){
@@ -89,6 +148,15 @@ function stratified(n){
  return shuffle(out);
 }
 function choose(mode,domain){
+ if(["fabricFocus20","fabricFocusAll","fabricFocusWrong"].includes(mode)){
+  const [topic,scope]=String(domain||"all|all").split("|");
+  const pool=focusPool(topic,scope);
+  if(mode==="fabricFocusAll")return pool.slice();
+  if(mode==="fabricFocusWrong")return pool.filter(q=>itemStat(q.id).lastWrong);
+  // Unseen first, then previous mistakes, then learned items, with random ties.
+  const priority=q=>!itemStat(q.id).attempts?0:itemStat(q.id).lastWrong?1:2;
+  return shuffle(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,20);
+ }
  if(mode==="allQuestions")return ALL.slice();
  if(mode==="bridge9")return BRIDGE.slice();
  if(mode==="adv15")return ADV.slice();
@@ -123,7 +191,7 @@ function choose(mode,domain){
  if(mode==="objective")return Q.filter(q=>q.objectiveId===domain);
  return sample(Q,10);
 }
-function modeLabel(m){return ({allQuestions:"全バンク全問（"+ALL.length+"問）",bridge9:"最上級ステップ",adv15:"上級ステップ",mid15:"中級ステップ",basic15:"初級ステップ",pdf90:"図解PDF 全90問",pdf1:"図解模試 第1回",pdf2:"図解模試 第2回",pdf3:"図解模試 第3回",quick10:"10問クイック",focus10:"今日の優先演習",train20:"20問演習",mock45:"本番模試45問",pa25:"PA予行25問",pa50ja:"PA論点50問（日本語）",paLive50:"PA実戦50問（2026/11/6）",paNov14:"PA復習50問（2026/11/14）",paPdf50:"PDF検証版50問（2026/11/12）",code:"コード20問",wrong:"間違い復習",due:"期限復習",domain:"分野別20問",domainAll:"このジャンルを全問",objective:"テーマ別演習"})[m]||"演習";}
+function modeLabel(m){return ({fabricFocus20:"Fabric重点20問",fabricFocusAll:"Fabric重点全問",fabricFocusWrong:"Fabric重点・間違い復習",allQuestions:"全バンク全問（"+ALL.length+"問）",bridge9:"最上級ステップ",adv15:"上級ステップ",mid15:"中級ステップ",basic15:"初級ステップ",pdf90:"図解PDF 全90問",pdf1:"図解模試 第1回",pdf2:"図解模試 第2回",pdf3:"図解模試 第3回",quick10:"10問クイック",focus10:"今日の優先演習",train20:"20問演習",mock45:"本番模試45問",pa25:"PA予行25問",pa50ja:"PA論点50問（日本語）",paLive50:"PA実戦50問（2026/11/6）",paNov14:"PA復習50問（2026/11/14）",paPdf50:"PDF検証版50問（2026/11/12）",code:"コード20問",wrong:"間違い復習",due:"期限復習",domain:"分野別20問",domainAll:"このジャンルを全問",objective:"テーマ別演習"})[m]||"演習";}
 const previousFirstQuestion = new Map();
 function shuffleForSession(questions, mode, domain){
  const shuffled = shuffle(questions);
@@ -164,7 +232,7 @@ function getOrder(q){
 const previousChoiceOrder=new Map();
 function renderQuestion(){
  const q=session.questions[session.index];session.selected=new Set();session.answered=false;
- els.quizMode.textContent=modeLabel(session.mode);els.quizCounter.textContent=(session.index+1)+" / "+session.questions.length;
+ els.quizMode.textContent=modeLabel(session.mode)+(session.mode.startsWith("fabricFocus")&&session.domain?.split("|")[1]==="paNov14"?" / PA復習":"");els.quizCounter.textContent=(session.index+1)+" / "+session.questions.length;
  els.progress.style.width=Math.round(session.index/session.questions.length*100)+"%";
  els.qDomain.textContent=q.domain;els.qSkill.textContent=q.id;els.qDiff.textContent=ungradedQuestion(q)?"判定保留・採点対象外":q.answerEvidence==="spec-verified"?"公式仕様照合（独自採点）":provisionalQuestion(q)?"想定解による学習用採点":q.difficulty;els.qType.textContent=typeLabel(q.type);
  els.qText.textContent=q.question+"\n"+(q.instruction||(q.type==="order"?"すべての項目を正しい順に並べてください。":`選択肢から${q.selectCount||q.answers.length}つ選んでください。`));
@@ -264,6 +332,13 @@ function finish(timeout){
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.mode)));
 if(META.mobile)$("examDate").addEventListener("change",event=>{store.studyPlan=validExamDate(event.target.value)?{examDate:event.target.value}:null;save();renderHome();});
+if($("focusTopic")){
+ $("focusTopic").addEventListener("change",renderFocus);
+ $("focusScope").addEventListener("change",renderFocus);
+ $("focusStart20").addEventListener("click",()=>start("fabricFocus20",focusSelection()));
+ $("focusStartAll").addEventListener("click",()=>start("fabricFocusAll",focusSelection()));
+ $("focusStartWrong").addEventListener("click",()=>start("fabricFocusWrong",focusSelection()));
+}
 $("domainStart").addEventListener("click",()=>start("domain",els.domainSelect.value));
 $("domainAllStart").addEventListener("click",()=>start("domainAll",els.domainSelect.value));
 els.answerBtn.addEventListener("click",answer);els.nextBtn.addEventListener("click",next);
